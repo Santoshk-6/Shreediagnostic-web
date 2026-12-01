@@ -37,7 +37,7 @@ import {
 import { PATHOLOGY_TESTS } from "@/data/tests";
 import { HEALTH_PACKAGES } from "@/data/packages";
 import { PARTNERS_LIST } from "@/data/partners";
-import { CITIES_SERVED } from "@/data/locations";
+import { CITIES_SERVED, PHYSICAL_BRANCHES } from "@/data/locations";
 import trustedPartnersData from "@/data/trusted-partners.json";
 
 import { PincodeChecker } from "@/components/search/PincodeChecker";
@@ -311,6 +311,14 @@ export default function HomePage() {
                   <HomeIcon className="w-5 h-5 text-teal-300" />
                   <span>Book Home Collection</span>
                 </Link>
+
+                <a
+                  href="https://shreediagnostic-web.vercel.app/home-sample-collection#pincode"
+                  className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/40 text-teal-200 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2"
+                >
+                  <MapPin className="w-4 h-4 text-teal-300" />
+                  <span>Check Pincode Coverage</span>
+                </a>
               </div>
 
               {/* Call & WhatsApp Quick Trigger Bar */}
@@ -702,34 +710,71 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 11. REGIONAL SERVICE AREAS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div className="space-y-4 max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-100">
-              Coverage & Pickup Network
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-black text-slate-900">Cities & Regional Localities Served</h3>
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-              Operating over 15+ satellite collection lounges and 150+ doorstep phlebotomist routes covering all major residential, tech corridor, and suburban pincodes.
-            </p>
+      {/* 11. PHYSICAL BRANCHES & HOME COLLECTION NETWORK */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-100">
+                4 Physical Branches &amp; Home Collection Coverage
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-black text-slate-900">
+                Visit Our Branches or Book Doorstep Collection
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                Walk in to any of our 4 confirmed laboratory and hospital branches, or check your pincode for doorstep home sample collection.
+              </p>
+            </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              {CITIES_SERVED.map((c, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                  <div className="text-xs font-bold text-slate-800">{c.name}</div>
-                  <div className="text-[10px] text-teal-700 font-medium mt-0.5">{c.count}</div>
-                </div>
-              ))}
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/contact"
+                className="px-6 py-3.5 rounded-2xl border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-xs transition whitespace-nowrap"
+              >
+                View Branch Directions
+              </Link>
+              <a
+                href="https://shreediagnostic-web.vercel.app/home-sample-collection#pincode"
+                className="px-7 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-lg transition whitespace-nowrap"
+              >
+                Check Pincode Coverage
+              </a>
             </div>
           </div>
 
-          <Link
-            href="/home-sample-collection#pincode"
-            className="px-8 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-lg transition whitespace-nowrap"
-          >
-            Check Pincode Coverage
-          </Link>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {PHYSICAL_BRANCHES.map((branch) => (
+              <div
+                key={branch.id}
+                className={`p-5 rounded-2xl border flex flex-col justify-between space-y-3 ${
+                  branch.isMainBranch
+                    ? "bg-teal-950 text-white border-teal-800"
+                    : "bg-slate-50 text-slate-900 border-slate-200/80"
+                }`}
+              >
+                <div className="space-y-1.5">
+                  <span
+                    className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full inline-block ${
+                      branch.isMainBranch
+                        ? "bg-teal-400 text-slate-950"
+                        : "bg-teal-100 text-teal-800"
+                    }`}
+                  >
+                    {branch.isMainBranch ? "Main Branch" : "Walk-In Branch"}
+                  </span>
+                  <h4 className={`text-sm font-black ${branch.isMainBranch ? "text-white" : "text-slate-900"}`}>
+                    {branch.name}
+                  </h4>
+                  <p className={`text-[11px] leading-relaxed ${branch.isMainBranch ? "text-slate-300" : "text-slate-600"}`}>
+                    {branch.address}
+                  </p>
+                </div>
+                <div className={`text-[10px] font-mono pt-2 border-t ${branch.isMainBranch ? "border-teal-800 text-teal-300" : "border-slate-200 text-slate-500"}`}>
+                  Pincode: {branch.pincode}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -761,6 +806,13 @@ export default function HomePage() {
               <HomeIcon className="w-4 h-4 text-teal-300" />
               <span>Book Home Collection</span>
             </Link>
+            <a
+              href="https://shreediagnostic-web.vercel.app/home-sample-collection#pincode"
+              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-teal-950/80 hover:bg-teal-900 border border-teal-500/40 text-teal-200 font-bold text-sm transition flex items-center justify-center gap-2"
+            >
+              <MapPin className="w-4 h-4 text-teal-300" />
+              <span>Check Pincode Coverage</span>
+            </a>
           </div>
         </div>
       </section>

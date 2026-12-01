@@ -20,6 +20,7 @@ export const Header = () => {
     { name: "Services & Tests", href: "/services" },
     { name: "Health Packages", href: "/health-packages" },
     { name: "Home Collection", href: "/home-sample-collection" },
+    { name: "Check Pincode Coverage", href: "https://shreediagnostic-web.vercel.app/home-sample-collection#pincode" },
     { name: "Partners", href: "/partners" },
     { name: "Resources", href: "/resources" },
     { name: "FAQ", href: "/faq" },
@@ -40,15 +41,15 @@ export const Header = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-18 lg:h-20">
 
-            {/* Logo — uses client's supplied image */}
+            {/* Logo — official client branding */}
             <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0">
-              <div className="relative h-10 w-10 sm:h-12 sm:w-12 lg:h-14 lg:w-14 flex-shrink-0">
+              <div className="relative h-11 w-11 sm:h-12 sm:w-12 lg:h-14 lg:w-14 flex-shrink-0">
                 <Image
-                  src="/images/logo/logo.jpeg"
+                  src="/images/logo/logo.png"
                   alt="Shree Diagnostic Center Logo"
                   fill
-                  sizes="(max-width: 640px) 40px, (max-width: 1024px) 48px, 56px"
-                  className="object-contain rounded-xl"
+                  sizes="(max-width: 640px) 44px, (max-width: 1024px) 48px, 56px"
+                  className="object-contain"
                   priority
                 />
               </div>

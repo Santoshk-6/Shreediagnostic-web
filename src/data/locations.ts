@@ -6,7 +6,86 @@ export interface ServiceArea {
   estimatedTime: string;
 }
 
+export interface BranchLocation {
+  id: string;
+  name: string;
+  branchType: string;
+  address: string;
+  landmark: string;
+  pincode: string;
+  city: string;
+  phone: string;
+  timing: string;
+  isMainBranch?: boolean;
+}
+
+/**
+ * Confirmed 4 Physical Laboratory & Hospital Branch Locations
+ */
+export const PHYSICAL_BRANCHES: BranchLocation[] = [
+  {
+    id: "branch-khed-shivapur-main",
+    name: "Main Branch – Khed Shivapur",
+    branchType: "Central Reference Laboratory & Main Center",
+    address: "At Post Khed Shivapur, Tal. Haveli, Sulochana Nivas, Ground Floor, Shop No. 1",
+    landmark: "Sulochana Nivas, Ground Floor, Shop No. 1",
+    pincode: "412205",
+    city: "Pune District",
+    phone: "+91 98765 43210",
+    timing: "Monday – Sunday: 6:30 AM – 8:30 PM (365 Days)",
+    isMainBranch: true
+  },
+  {
+    id: "branch-rajgad-hospital",
+    name: "Rajgad Hospital",
+    branchType: "Hospital Pathology & Diagnostic Unit",
+    address: "At Post Khedshivapur, Kondhanpur Phata",
+    landmark: "Kondhanpur Phata",
+    pincode: "412205",
+    city: "Pune District",
+    phone: "+91 98765 43210",
+    timing: "24/7 Emergency & Daily OPD: 7:00 AM – 9:00 PM",
+    isMainBranch: false
+  },
+  {
+    id: "branch-katraj",
+    name: "Katraj – Anand Siddhi Laboratory",
+    branchType: "Clinical Pathology & Diagnostic Lab",
+    address: "Near Sai Sneh Hospital, near Aadarsh Medical, Katraj",
+    landmark: "Near Sai Sneh Hospital & Aadarsh Medical",
+    pincode: "411046",
+    city: "Pune City",
+    phone: "+91 98765 43210",
+    timing: "Monday – Sunday: 7:00 AM – 8:30 PM",
+    isMainBranch: false
+  },
+  {
+    id: "branch-kondhwa",
+    name: "Shriram Shopping Complex – Kondhwa",
+    branchType: "Diagnostic Care & Sample Collection Lounge",
+    address: "Kondhwa (B), opposite Sirimiri Hotel, behind Panchatirm Society, Shop No. 01",
+    landmark: "Opposite Sirimiri Hotel, Behind Panchatirm Society",
+    pincode: "411048",
+    city: "Pune City",
+    phone: "+91 98765 43210",
+    timing: "Monday – Sunday: 7:00 AM – 8:00 PM",
+    isMainBranch: false
+  }
+];
+
+/**
+ * Doorstep Home Sample Collection Coverage Pincodes
+ */
 export const COVERED_PINCODES: Record<string, ServiceArea> = {
+  // Core Regional / Branch Hubs
+  "412205": { pincode: "412205", locality: "Khed Shivapur / Kondhanpur Phata", city: "Haveli / Pune District", isAvailable: true, estimatedTime: "Pickup within 30-45 mins (Priority Branch Zone)" },
+  "411046": { pincode: "411046", locality: "Katraj / Ambegaon / Sai Sneh Area", city: "Pune City", isAvailable: true, estimatedTime: "Pickup within 30-45 mins (Priority Branch Zone)" },
+  "411048": { pincode: "411048", locality: "Kondhwa (B) / Salunke Vihar / NIBM", city: "Pune City", isAvailable: true, estimatedTime: "Pickup within 30-45 mins (Priority Branch Zone)" },
+  "411001": { pincode: "411001", locality: "Camp / Pune Station Area", city: "Pune Central Hub", isAvailable: true, estimatedTime: "Pickup within 30-45 mins" },
+  "411011": { pincode: "411011", locality: "Rasta Peth / Somwar Peth", city: "Pune Medical Hub", isAvailable: true, estimatedTime: "Pickup within 30-45 mins" },
+  "411038": { pincode: "411038", locality: "Kothrud / Paud Road", city: "Pune West Hub", isAvailable: true, estimatedTime: "Pickup within 30-45 mins" },
+  
+  // Broader Metro Coverage Network
   "110001": { pincode: "110001", locality: "Connaught Place / Central Metro", city: "Metro City", isAvailable: true, estimatedTime: "Pickup within 30-45 mins" },
   "110016": { pincode: "110016", locality: "Hauz Khas / Green Park", city: "Metro City", isAvailable: true, estimatedTime: "Pickup within 30-45 mins" },
   "110020": { pincode: "110020", locality: "Okhla / South District", city: "Metro City", isAvailable: true, estimatedTime: "Pickup within 45-60 mins" },
@@ -22,8 +101,8 @@ export const COVERED_PINCODES: Record<string, ServiceArea> = {
 };
 
 export const CITIES_SERVED = [
-  { name: "Central Metro Region", count: "45+ Localities Covered", icon: "Building2" },
-  { name: "North & West Suburbs", count: "38+ Localities Covered", icon: "MapPin" },
-  { name: "South Tech Corridor", count: "50+ Localities Covered", icon: "Cpu" },
-  { name: "Eastern Suburbs", count: "25+ Localities Covered", icon: "Compass" }
+  { name: "Khed Shivapur & Haveli", count: "Main Reference Lab & Rajgad Hospital", icon: "Building2" },
+  { name: "Katraj & South Pune", count: "Anand Siddhi Lab Branch", icon: "MapPin" },
+  { name: "Kondhwa & NIBM Hub", count: "Shriram Shopping Complex Branch", icon: "Compass" },
+  { name: "Pune Metropolitan Region", count: "15+ Doorstep Phlebotomy Routes", icon: "Cpu" }
 ];

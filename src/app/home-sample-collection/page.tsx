@@ -159,6 +159,20 @@ export default function HomeSampleCollectionPage() {
         </div>
       </section>
 
+      {/* PINCODE CHECKER - NEAR TOP BEFORE BOOKING FORM */}
+      <section id="pincode" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div className="text-center mb-6">
+          <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200/60 px-3.5 py-1 rounded-full">
+            Doorstep Service Coverage
+          </span>
+          <h2 className="text-3xl font-black text-slate-900 mt-2">Check Home Collection in Your Area</h2>
+          <p className="text-slate-500 text-xs sm:text-sm mt-1 max-w-xl mx-auto">
+            Check certified phlebotomist availability and instant dispatch across our 15 active metropolitan coverage hubs.
+          </p>
+        </div>
+        <PincodeChecker />
+      </section>
+
       {/* HOW IT WORKS 6 STEPS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
@@ -177,17 +191,6 @@ export default function HomeSampleCollectionPage() {
             </div>
           ))}
         </div>
-      </section>
-
-      {/* PINCODE CHECKER */}
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-6">
-          <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full">
-            Service Availability
-          </span>
-          <h2 className="text-2xl font-black text-slate-900 mt-2">Check Home Collection in Your Area</h2>
-        </div>
-        <PincodeChecker />
       </section>
 
       {/* BOOKING SECTION (3-STEP SEQUENCE) */}

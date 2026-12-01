@@ -18,18 +18,25 @@ import { COVERED_PINCODES, ServiceArea } from "@/data/locations";
 export const PincodeChecker = () => {
   const [pincodeInput, setPincodeInput] = useState("");
   const [result, setResult] = useState<ServiceArea | null | "not_found">(null);
+  const [showAllAreas, setShowAllAreas] = useState(false);
 
-  const handleCheck = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleanPin = pincodeInput.trim();
+  const coveredList = Object.values(COVERED_PINCODES);
+
+  const handleCheck = (e?: React.FormEvent, code?: string) => {
+    if (e) e.preventDefault();
+    const cleanPin = (code || pincodeInput).trim();
     if (!cleanPin) return;
+
+    if (code) {
+      setPincodeInput(code);
+    }
 
     if (COVERED_PINCODES[cleanPin]) {
       setResult(COVERED_PINCODES[cleanPin]);
     } else {
       // If code starts with standard metro prefixes and is 6 digits
       if (
-        ["11", "12", "20", "40", "56"].some((prefix) => cleanPin.startsWith(prefix)) &&
+        ["11", "12", "20", "40", "41", "56"].some((prefix) => cleanPin.startsWith(prefix)) &&
         cleanPin.length === 6
       ) {
         setResult({
@@ -37,7 +44,7 @@ export const PincodeChecker = () => {
           locality: "Suburban Metropolitan Zone",
           city: "Metro Region",
           isAvailable: true,
-          estimatedTime: "Pickup within 60-90 mins"
+          estimatedTime: "Pickup within 45-60 mins"
         });
       } else {
         setResult("not_found");
@@ -97,11 +104,20 @@ export const PincodeChecker = () => {
               <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-emerald-100 text-sm">
-                  Doorstep Collection Available in {result.locality}!
+                  Doorstep Collection Available in {result.locality}! ({result.city})
                 </p>
                 <p className="text-emerald-300 mt-0.5">
                   {result.estimatedTime} • Certified Phlebotomist Dispatched in Temperature-Controlled Kits
                 </p>
+                <div className="pt-2">
+                  <a
+                    href="#booking-form"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-xs shadow-md transition"
+                  >
+                    <span>Book Home Sample Collection</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -168,6 +184,47 @@ export const PincodeChecker = () => {
             </div>
           </div>
         )}
+
+        {/* View All 15 Covered Areas */}
+        <div className="mt-6 pt-5 border-t border-white/10">
+          <button
+            type="button"
+            onClick={() => setShowAllAreas(!showAllAreas)}
+            className="text-xs font-bold text-teal-300 hover:text-teal-200 flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <span>{showAllAreas ? "Hide Covered Areas" : "View All 15 Covered Hubs & Pincodes"}</span>
+            <span className="text-[10px] bg-teal-500/20 px-2 py-0.5 rounded-full border border-teal-500/30">
+              {coveredList.length} Localities
+            </span>
+          </button>
+
+          {showAllAreas && (
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 animate-in fade-in duration-200 max-h-72 overflow-y-auto pr-1">
+              {coveredList.map((loc) => (
+                <div
+                  key={loc.pincode}
+                  onClick={() => handleCheck(undefined, loc.pincode)}
+                  className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition cursor-pointer flex flex-col justify-between group"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono font-bold text-teal-300 text-xs">
+                      {loc.pincode}
+                    </span>
+                    <span className="text-[9px] font-semibold text-emerald-400 bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-800/40">
+                      Active
+                    </span>
+                  </div>
+                  <p className="text-[11px] font-medium text-slate-200 mt-1 line-clamp-1 group-hover:text-white">
+                    {loc.locality}
+                  </p>
+                  <span className="text-[10px] text-slate-400 mt-0.5">
+                    {loc.city}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

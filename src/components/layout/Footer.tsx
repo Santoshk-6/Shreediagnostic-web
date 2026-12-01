@@ -18,7 +18,7 @@ export const Footer = () => {
             <Link href="/" className="flex items-center gap-3 group">
               <div className="relative h-12 w-12 rounded-xl overflow-hidden bg-white p-1 flex-shrink-0 shadow-md">
                 <Image
-                  src="/images/logo/logo.jpeg"
+                  src="/images/logo/logo.png"
                   alt="Shree Diagnostic Center Official Logo"
                   fill
                   className="object-contain p-0.5 rounded-lg"
@@ -85,6 +85,7 @@ export const Footer = () => {
               <li><Link href="/services" className="hover:text-teal-400 transition-colors">Services &amp; Tests</Link></li>
               <li><Link href="/health-packages" className="hover:text-teal-400 transition-colors">Health Packages</Link></li>
               <li><Link href="/home-sample-collection" className="hover:text-teal-400 transition-colors">Home Collection</Link></li>
+              <li><a href="https://shreediagnostic-web.vercel.app/home-sample-collection#pincode" className="hover:text-teal-400 transition-colors text-teal-300 font-medium">Check Pincode Coverage</a></li>
               <li><Link href="/partners" className="hover:text-teal-400 transition-colors">Partners</Link></li>
               <li><Link href="/resources" className="hover:text-teal-400 transition-colors">Resources &amp; Blog</Link></li>
               <li><Link href="/faq" className="hover:text-teal-400 transition-colors">FAQ</Link></li>
@@ -122,14 +123,22 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Column 5: Central Lab Contact & Hours */}
+          {/* Column 5: Central Lab Contact & 4 Branches */}
           <div className="space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200">Lab Location</h4>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200">Our 4 Branches</h4>
             
             <div className="space-y-2.5 text-xs text-slate-400">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
-                <span>Shop No. 4, Ground Floor, Sai Plaza, Opp. Civil Hospital, Station Road, Pune - 411001</span>
+                <div>
+                  <p className="font-semibold text-slate-200">Main Branch – Khed Shivapur</p>
+                  <p className="text-[11px] leading-relaxed">
+                    At Post Khed Shivapur, Tal. Haveli, Sulochana Nivas, Ground Floor, Shop No. 1 – 412205
+                  </p>
+                  <p className="text-[10px] text-teal-400/90 mt-1">
+                    Also at: Rajgad Hospital • Katraj (Anand Siddhi Lab) • Kondhwa (Shriram Complex)
+                  </p>
+                </div>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-teal-400 shrink-0" />
@@ -142,14 +151,20 @@ export const Footer = () => {
               <div className="flex items-start gap-2.5">
                 <Clock className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-slate-300">Mon - Sat: 6:00 AM - 9:00 PM</p>
-                  <p className="text-[11px] text-slate-500">Sunday: 6:00 AM - 2:00 PM</p>
-                  <p className="text-[11px] text-teal-400/80">Home Sample Collection: 6:30 AM - 8:00 PM Daily</p>
+                  <p className="font-semibold text-slate-300">Mon - Sun: 6:30 AM - 8:30 PM</p>
+                  <p className="text-[11px] text-teal-400/80">Home Sample Collection Daily</p>
                 </div>
               </div>
             </div>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-col gap-1.5">
+              <Link 
+                href="/contact" 
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-300 hover:text-white transition-colors"
+              >
+                <span>View All 4 Branch Addresses</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
               <Link 
                 href="/home-sample-collection" 
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-400 hover:text-teal-300 transition-colors"

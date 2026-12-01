@@ -20,6 +20,7 @@ import {
 import { BookingModal } from "@/components/booking/BookingModal";
 import { Loader2, AlertCircle } from "lucide-react";
 import { submitToWeb3Forms } from "@/lib/web3forms";
+import { PHYSICAL_BRANCHES } from "@/data/locations";
 
 export default function ContactPage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -77,113 +78,154 @@ export default function ContactPage() {
       </section>
 
 
-      {/* CONTACT INFO & MAP SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* Left Column Contact Cards */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-6 shadow-sm">
-              <h2 className="text-2xl font-black text-slate-900">Laboratory Address & Contact</h2>
+      {/* 4 CONFIRMED PHYSICAL BRANCH LOCATIONS */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200/60 px-3.5 py-1 rounded-full">
+              Physical Walk-In Locations
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-2 tracking-tight">
+              Our 4 Confirmed Laboratory &amp; Hospital Branches
+            </h2>
+            <p className="text-slate-500 text-xs sm:text-sm mt-1">
+              Visit any of our physical centers for on-site diagnostic sample collection, urgent reports, and clinical consultations.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold text-slate-500">Need doorstep collection?</span>
+            <Link
+              href="/home-sample-collection#pincode"
+              className="text-xs font-bold text-teal-700 hover:text-teal-800 underline"
+            >
+              Check Pincode Coverage →
+            </Link>
+          </div>
+        </div>
 
-              <div className="space-y-4 text-xs text-slate-700">
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center flex-shrink-0">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {PHYSICAL_BRANCHES.map((b, index) => (
+            <div
+              key={b.id}
+              className={`rounded-3xl p-6 border transition-all shadow-sm hover:shadow-md flex flex-col justify-between space-y-4 ${
+                b.isMainBranch
+                  ? "bg-gradient-to-br from-teal-900 via-slate-900 to-cyan-950 text-white border-teal-700/50"
+                  : "bg-white text-slate-800 border-slate-200"
+              }`}
+            >
+              <div className="space-y-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="space-y-1">
+                    <span
+                      className={`text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-0.5 rounded-full inline-block ${
+                        b.isMainBranch
+                          ? "bg-teal-400 text-slate-950"
+                          : "bg-teal-50 text-teal-700 border border-teal-200/60"
+                      }`}
+                    >
+                      {b.isMainBranch ? "Main Reference Lab" : `Branch ${index + 1}`}
+                    </span>
+                    <h3 className={`text-lg font-black ${b.isMainBranch ? "text-white" : "text-slate-900"}`}>
+                      {b.name}
+                    </h3>
+                  </div>
+                  <div
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                      b.isMainBranch ? "bg-white/10 text-teal-300" : "bg-teal-50 text-teal-700"
+                    }`}
+                  >
                     <MapPin className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-sm">Central Reference Laboratory</h4>
-                    <p className="text-slate-500 mt-0.5">
-                      124 Healthcare Boulevard, Medical Enclave, Central Metro City - 110001
-                    </p>
-                  </div>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-sm">Phone Helpline</h4>
-                    <a href="tel:+919876543210" className="text-teal-700 font-semibold hover:underline">+91 98765 43210</a>
-                  </div>
-                </div>
+                <p className={`text-xs leading-relaxed ${b.isMainBranch ? "text-slate-300" : "text-slate-600"}`}>
+                  <strong className="block mb-0.5 font-bold">Address:</strong>
+                  {b.address}
+                </p>
 
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
-                    <MessageSquare className="w-5 h-5" />
+                <div
+                  className={`p-3 rounded-xl text-xs space-y-1.5 ${
+                    b.isMainBranch ? "bg-white/5 border border-white/10" : "bg-slate-50 border border-slate-100"
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <Clock className={`w-3.5 h-3.5 shrink-0 ${b.isMainBranch ? "text-teal-300" : "text-teal-700"}`} />
+                    <span className={b.isMainBranch ? "text-slate-300" : "text-slate-600"}>
+                      {b.timing}
+                    </span>
                   </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-sm">WhatsApp Booking & Support</h4>
-                    <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer" className="text-emerald-700 font-semibold hover:underline">+91 98765 43210</a>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-sm">Official Email</h4>
-                    <a href="mailto:care@shreediagnostic.com" className="text-slate-600 hover:underline">care@shreediagnostic.com</a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center flex-shrink-0">
-                    <Clock className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-sm">Working Hours</h4>
-                    <p className="text-slate-500 mt-0.5">Monday – Sunday: 6:30 AM – 8:30 PM (365 Days)</p>
+                  <div className="flex items-center gap-2">
+                    <Phone className={`w-3.5 h-3.5 shrink-0 ${b.isMainBranch ? "text-teal-300" : "text-teal-700"}`} />
+                    <a
+                      href="tel:+919876543210"
+                      className={`font-semibold hover:underline ${
+                        b.isMainBranch ? "text-teal-300" : "text-teal-700"
+                      }`}
+                    >
+                      +91 98765 43210
+                    </a>
                   </div>
                 </div>
               </div>
 
-              {/* Social Media Links */}
-              <div className="pt-4 border-t border-slate-100 flex items-center gap-3">
-                <span className="text-xs font-semibold text-slate-400">Follow Us:</span>
-                <a href="#" className="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold hover:bg-teal-700 hover:text-white transition">Facebook</a>
-                <a href="#" className="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold hover:bg-teal-700 hover:text-white transition">Instagram</a>
-                <a href="#" className="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold hover:bg-teal-700 hover:text-white transition">LinkedIn</a>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Right Column Map & Directions */}
-          <div className="lg:col-span-7 space-y-6">
-            
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-4 shadow-sm">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xl font-bold text-slate-900">Google Maps Location & Directions</h3>
+              <div className="pt-2 flex items-center justify-between border-t border-slate-100/20">
+                <span className={`text-[11px] font-mono ${b.isMainBranch ? "text-teal-300" : "text-slate-500"}`}>
+                  Pincode: {b.pincode}
+                </span>
                 <a
-                  href="https://maps.google.com"
+                  href={`https://maps.google.com/?q=${encodeURIComponent(`${b.name}, ${b.address}`)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs flex items-center gap-1.5 transition"
+                  className={`px-3.5 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition ${
+                    b.isMainBranch
+                      ? "bg-teal-400 hover:bg-teal-300 text-slate-950"
+                      : "bg-teal-700 hover:bg-teal-800 text-white"
+                  }`}
                 >
                   <Navigation className="w-3.5 h-3.5" />
                   <span>Get Directions</span>
                 </a>
               </div>
-
-              {/* Map Placeholder Frame */}
-              <div className="w-full h-72 rounded-2xl bg-slate-900 text-slate-400 flex flex-col items-center justify-center space-y-2 border border-slate-200 relative overflow-hidden group">
-                <div className="w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center">
-                  <MapPin className="w-6 h-6 animate-bounce" />
-                </div>
-                <span className="text-sm font-bold text-white">Shree Diagnostic Center Main Pathology Laboratory</span>
-                <span className="text-xs text-slate-400">124 Healthcare Boulevard, Medical Enclave</span>
-                <span className="text-[10px] font-mono text-teal-300 bg-teal-950/80 px-2 py-0.5 rounded border border-teal-800">
-                  Lat: 28.6139° N, Long: 77.2090° E
-                </span>
-              </div>
             </div>
+          ))}
+        </div>
+      </section>
 
+      {/* HELPLINE & WHATSAPP SUPPORT CARDS */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+              <Phone className="w-6 h-6" />
+            </div>
+            <div>
+              <span className="text-[10px] font-bold uppercase text-slate-400">Phone Helpline</span>
+              <p className="text-sm font-black text-slate-900 mt-0.5">+91 98765 43210</p>
+              <a href="tel:+919876543210" className="text-xs text-teal-700 font-bold hover:underline">Call Directly →</a>
+            </div>
           </div>
 
+          <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <MessageSquare className="w-6 h-6" />
+            </div>
+            <div>
+              <span className="text-[10px] font-bold uppercase text-slate-400">WhatsApp Support</span>
+              <p className="text-sm font-black text-slate-900 mt-0.5">+91 98765 43210</p>
+              <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer" className="text-xs text-emerald-700 font-bold hover:underline">Chat on WhatsApp →</a>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+              <Mail className="w-6 h-6" />
+            </div>
+            <div>
+              <span className="text-[10px] font-bold uppercase text-slate-400">Official Email</span>
+              <p className="text-sm font-black text-slate-900 mt-0.5">care@shreediagnostic.com</p>
+              <a href="mailto:care@shreediagnostic.com" className="text-xs text-teal-700 font-bold hover:underline">Send Email →</a>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -12,8 +12,11 @@ import {
   ShieldCheck,
   Clock,
   Phone,
-  Percent
+  Percent,
+  ExternalLink
 } from "lucide-react";
+import Image from "next/image";
+import promotionsData from "@/data/promotions.json";
 import { CURRENT_OFFERS } from "@/data/offers";
 import { BookingModal } from "@/components/booking/BookingModal";
 
@@ -143,6 +146,73 @@ export default function OffersPage() {
                   <Sparkles className="w-4 h-4" />
                   <span>Book This Offer Now</span>
                 </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* DIAGNOSTIC POSTERS & CLINICAL CAMPAIGNS GALLERY */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200/60 px-3.5 py-1 rounded-full">
+            Clinical Infographics &amp; Health Awareness
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            Official Campaign Posters &amp; Profiles
+          </h2>
+          <p className="text-slate-500 text-xs sm:text-sm">
+            Explore our specialized clinical diagnostic profiles, disease awareness screening banners, and patient guidelines.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {promotionsData.map((promo) => (
+            <div
+              key={promo.id}
+              className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group"
+            >
+              <div className="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
+                <Image
+                  src={promo.image}
+                  alt={promo.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <span className="absolute top-3 left-3 text-[10px] font-extrabold uppercase tracking-wide bg-slate-900/80 backdrop-blur-md text-teal-300 px-2.5 py-1 rounded-lg border border-teal-500/30">
+                  {promo.badge || "Clinical Profile"}
+                </span>
+              </div>
+
+              <div className="p-5 flex flex-col justify-between flex-grow space-y-4">
+                <div>
+                  <h3 className="font-bold text-slate-900 text-sm group-hover:text-teal-700 transition-colors">
+                    {promo.title}
+                  </h3>
+                  <p className="text-slate-500 text-xs mt-1 leading-relaxed line-clamp-2">
+                    {promo.subtitle}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <a
+                    href={promo.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-slate-600 hover:text-teal-700 flex items-center gap-1 transition"
+                  >
+                    <span>View Full Poster</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+
+                  <button
+                    onClick={() => handleBook(promo.title, 1499)}
+                    className="px-3.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 font-bold text-xs transition"
+                  >
+                    Book Test
+                  </button>
+                </div>
               </div>
             </div>
           ))}

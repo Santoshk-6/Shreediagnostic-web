@@ -26,6 +26,7 @@ import {
 import { PATHOLOGY_TESTS } from "@/data/tests";
 import { HEALTH_PACKAGES } from "@/data/packages";
 import { submitToWeb3Forms } from "@/lib/web3forms";
+import { PHYSICAL_BRANCHES } from "@/data/locations";
 
 interface BookingModalProps {
   isOpen?: boolean;
@@ -61,6 +62,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [email, setEmail] = useState("");
   const [address, setAddress] = useState("");
   const [pincode, setPincode] = useState("");
+  const [selectedBranch, setSelectedBranch] = useState(PHYSICAL_BRANCHES[0].name);
   const [preferredDate, setPreferredDate] = useState("");
   const [preferredTime, setPreferredTime] = useState("06:30 AM - 08:30 AM");
   const [bookingId, setBookingId] = useState("");
@@ -153,6 +155,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
     const generatedId = "SHREE-" + Math.floor(100000 + Math.random() * 900000);
 
+    const activeBranchInfo = PHYSICAL_BRANCHES.find((b) => b.name === selectedBranch);
+    const resolvedAddress = collectionType === "home" ? address : `Walk-in Branch: ${selectedBranch} (${activeBranchInfo?.address || ""})`;
+
     // 1. Submit to Next.js backend API (Validates slot capacity + creates Google Calendar appointment event)
     try {
       await fetch("/api/bookings", {
@@ -167,7 +172,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           itemPrice,
           collectionType,
           pincode,
-          address,
+          address: resolvedAddress,
           preferredDate,
           preferredTime,
           paymentMethod: choice,
@@ -187,9 +192,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       "Email Address": email || "Not provided",
       "Selected Test / Package": selectedItemName,
       "Estimated Price": `₹${itemPrice}`,
-      "Collection Mode": collectionType === "home" ? "Doorstep Home Collection" : "Central Lab Walk-in",
+      "Collection Mode": collectionType === "home" ? "Doorstep Home Collection" : `Central Lab Walk-in (${selectedBranch})`,
       "Area Pincode": pincode,
-      "Residential Address": collectionType === "home" ? address : "Walk-in (not applicable)",
+      "Location / Address": resolvedAddress,
       "Preferred Date": preferredDate,
       "Preferred Time Slot": preferredTime,
       "Payment Method": choice === "upi" ? "Advance UPI" : "Pay on Collection",
@@ -500,7 +505,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </div>
               </div>
 
-              {collectionType === "home" && (
+              {collectionType === "home" ? (
                 <div>
                   <label className="text-xs font-bold text-slate-700 block mb-1">
                     Complete Residential Address *
@@ -513,6 +518,32 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     onChange={(e) => setAddress(e.target.value)}
                     className="w-full p-3 rounded-xl border border-slate-200 text-xs sm:text-sm outline-none focus:border-teal-600 resize-none"
                   />
+                </div>
+              ) : (
+                <div className="p-4 rounded-2xl bg-teal-50/70 border border-teal-200/80 space-y-2">
+                  <label className="text-xs font-bold text-slate-900 flex items-center justify-between">
+                    <span className="flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-teal-700" />
+                      <span>Select Walk-In Branch *</span>
+                    </span>
+                    <span className="text-[10px] text-teal-800 font-extrabold uppercase bg-teal-100 px-2 py-0.5 rounded-full">
+                      4 Locations Available
+                    </span>
+                  </label>
+                  <select
+                    value={selectedBranch}
+                    onChange={(e) => setSelectedBranch(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 bg-white text-xs font-bold text-slate-800 outline-none focus:border-teal-600"
+                  >
+                    {PHYSICAL_BRANCHES.map((b) => (
+                      <option key={b.id} value={b.name}>
+                        {b.name} – {b.pincode}
+                      </option>
+                    ))}
+                  </select>
+                  <p className="text-[11px] text-slate-600 leading-snug">
+                    📍 {PHYSICAL_BRANCHES.find((b) => b.name === selectedBranch)?.address}
+                  </p>
                 </div>
               )}
 

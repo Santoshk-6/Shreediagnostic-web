@@ -175,5 +175,179 @@
     ],
     "badge": "Family Plan",
     "badgeColor": "purple"
+  },
+  {
+    "id": "poster-anaemia",
+    "title": "Anaemia Mini Profile Test",
+    "subtitle": "Hemoglobin, Iron, Ferritin & RBC indices check",
+    "image": "/images/Posters/Anaemia Mini Profile Test Ad.png",
+    "aspect": "h",
+    "active": true,
+    "showOnPages": [
+      "all",
+      "home",
+      "health-packages",
+      "services"
+    ],
+    "badge": "Special Offer",
+    "badgeColor": "rose"
+  },
+  {
+    "id": "poster-arthritis",
+    "title": "Comprehensive Arthritis Profile",
+    "subtitle": "RA Factor, Anti-CCP, Uric Acid & Joint Inflammation Markers",
+    "image": "/images/Posters/Arthritis Profile_ Get Tested Today.png",
+    "aspect": "h",
+    "active": true,
+    "showOnPages": [
+      "all",
+      "home",
+      "health-packages",
+      "services"
+    ],
+    "badge": "Joint Health",
+    "badgeColor": "purple"
+  },
+  {
+    "id": "poster-breast-cancer",
+    "title": "Breast Cancer Marker Screening Profile",
+    "subtitle": "CA 15-3, CEA, and Clinical Biomarkers for Early Detection",
+    "image": "/images/Posters/Breast Cancer Profile Awareness Poster.png",
+    "aspect": "h",
+    "active": true,
+    "showOnPages": [
+      "all",
+      "home",
+      "health-packages",
+      "services"
+    ],
+    "badge": "Awareness Screening",
+    "badgeColor": "pink"
+  },
+  {
+    "id": "poster-clinova-ayush",
+    "title": "Clinova Ayush Profile 3 Health Checkup",
+    "subtitle": "Comprehensive 82+ parameters full body preventive screening",
+    "image": "/images/Posters/Clinova Ayush Profile 3 Health Checkup.png",
+    "aspect": "h",
+    "active": true,
+    "showOnPages": [
+      "all",
+      "home",
+      "health-packages",
+      "partners"
+    ],
+    "badge": "Partner Package",
+    "badgeColor": "blue"
+  },
+  {
+    "id": "poster-cbc-infographic",
+    "title": "Complete Blood Count (CBC) Profile",
+    "subtitle": "28 parameters with automated flow cytometry cell analysis",
+    "image": "/images/Posters/Complete Blood Test Profile Infographic.png",
+    "aspect": "h",
+    "active": true,
+    "showOnPages": [
+      "all",
+      "home",
+      "services"
+    ],
+    "badge": "Gold Standard",
+    "badgeColor": "teal"
+  },
+  {
+    "id": "poster-fertility-profile",
+    "title": "Fertility Profile IV Screening",
+    "subtitle": "FSH, LH, Prolactin, AMH & Thyroid Reproductive Markers",
+    "image": "/images/Posters/Fertility Profile IV Promotional Banner.png",
+    "aspect": "h",
+    "active": true,
+    "showOnPages": [
+      "all",
+      "home",
+      "health-packages",
+      "services"
+    ],
+    "badge": "Reproductive Health",
+    "badgeColor": "emerald"
+  },
+  {
+    "id": "poster-hiv-awareness",
+    "title": "HIV & Infectious Disease Screening",
+    "subtitle": "Confidential, 100% discrete antibody and antigen detection",
+    "image": "/images/Posters/HIV Profile Awareness Test Promotion.png",
+    "aspect": "h",
+    "active": true,
+    "showOnPages": [
+      "all",
+      "home",
+      "services"
+    ],
+    "badge": "Discrete & Confidential",
+    "badgeColor": "amber"
+  },
+  {
+    "id": "poster-obesity-profile",
+    "title": "Comprehensive Obesity & Metabolic Profile",
+    "subtitle": "Insulin, Leptin, Lipid Profile & Cardiovascular Risk Assessment",
+    "image": "/images/Posters/Obesity Profile Health Checkup Poster.png",
+    "aspect": "h",
+    "active": true,
+    "showOnPages": [
+      "all",
+      "home",
+      "health-packages",
+      "services"
+    ],
+    "badge": "Metabolic Health",
+    "badgeColor": "cyan"
+  },
+  {
+    "id": "poster-thalassemia-profile",
+    "title": "Thalassemia & Hemoglobinopathy Screening",
+    "subtitle": "Hb HPLC electrophoresis testing for genetic blood disorders",
+    "image": "/images/Posters/Thalassemia Profile Blood Test Offer.png",
+    "aspect": "h",
+    "active": true,
+    "showOnPages": [
+      "all",
+      "home",
+      "health-packages",
+      "services"
+    ],
+    "badge": "Genetic Screening",
+    "badgeColor": "indigo"
+  },
+  {
+    "id": "poster-thyroid-comprehensive",
+    "title": "Comprehensive Thyroid Profile (T3, T4, TSH, Anti-TPO)",
+    "subtitle": "Complete thyroid endocrine functioning and antibody evaluation",
+    "image": "/images/Posters/Thyroid Comprehensive Profile Offer.png",
+    "aspect": "s",
+    "active": true,
+    "showOnPages": [
+      "all",
+      "home",
+      "services",
+      "health-packages"
+    ],
+    "badge": "Endocrine Health",
+    "badgeColor": "teal"
+  },
+  {
+    "id": "poster-torch-screening",
+    "title": "TORCH Pregnancy 10 Parameters Profile",
+    "subtitle": "Toxoplasma, Rubella, CMV & HSV IgG/IgM Maternal Antibody Screen",
+    "image": "/images/Posters/TORCH Pregnancy Screening Package.png",
+    "aspect": "h",
+    "active": true,
+    "showOnPages": [
+      "all",
+      "home",
+      "health-packages",
+      "services"
+    ],
+    "badge": "Maternal Care",
+    "badgeColor": "rose"
   }
 ]
