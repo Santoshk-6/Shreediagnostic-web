@@ -1,26 +1,119 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import {
   Image as ImageIcon,
-  Microscope,
-  Users,
-  Calendar,
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
-  Stethoscope,
-  Building2,
-  HeartHandshake
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { BookingModal } from "@/components/booking/BookingModal";
+
+interface GalleryItem {
+  id: number;
+  title: string;
+  section: "laboratory" | "team" | "activities";
+  categoryName: string;
+  tag: string;
+  description: string;
+  bgGradient: string;
+  images?: string[];
+}
+
+function CardImageSlider({ images, title }: { images: string[]; title: string }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const nextSlide = useCallback(() => {
+    setCurrentIndex((prev) => (prev + 1) % images.length);
+  }, [images.length]);
+
+  const prevSlide = useCallback(() => {
+    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+  }, [images.length]);
+
+  useEffect(() => {
+    if (isPaused || images.length <= 1) return;
+    const timer = setInterval(nextSlide, 3500);
+    return () => clearInterval(timer);
+  }, [isPaused, nextSlide, images.length]);
+
+  return (
+    <div
+      className="absolute inset-0 z-0"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      {images.map((src, idx) => (
+        <img
+          key={src}
+          src={src}
+          alt={`${title} - ${idx + 1}`}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+            idx === currentIndex ? "opacity-100 scale-105 group-hover:scale-110 transition-all duration-700" : "opacity-0 pointer-events-none"
+          }`}
+        />
+      ))}
+
+      {/* Readability gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-slate-950/55" />
+
+      {/* Subtle Prev / Next arrows on hover */}
+      {images.length > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              prevSlide();
+            }}
+            aria-label="Previous image"
+            className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm border border-white/15"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              nextSlide();
+            }}
+            aria-label="Next image"
+            className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm border border-white/15"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+
+          {/* Slide indicator dots */}
+          <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5">
+            {images.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setCurrentIndex(idx);
+                }}
+                aria-label={`Go to image ${idx + 1}`}
+                className={`h-1.5 rounded-full transition-all ${
+                  idx === currentIndex
+                    ? "w-4 bg-teal-400"
+                    : "w-1.5 bg-white/50 hover:bg-white/80"
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState<"all" | "laboratory" | "team" | "activities">("all");
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
 
-  const galleryItems = [
+  const galleryItems: GalleryItem[] = [
     // Laboratory
     {
       id: 1,
@@ -29,7 +122,14 @@ export default function GalleryPage() {
       categoryName: "Lab Equipment",
       tag: "500 Tests/Hr Automation",
       description: "State-of-the-art dual analyzer track running thyroid, cardiac markers, and oncology biomarkers.",
-      bgGradient: "from-teal-800 to-slate-900"
+      bgGradient: "from-teal-800 to-slate-900",
+      images: [
+        "/images/gallery/image.png",
+        "/images/gallery/image1.png",
+        "/images/gallery/image2.png",
+        "/images/gallery/image3.png",
+        "/images/gallery/image4.png",
+      ],
     },
     {
       id: 2,
@@ -166,7 +266,11 @@ export default function GalleryPage() {
               key={item.id}
               className={`h-72 rounded-3xl bg-gradient-to-br ${item.bgGradient} text-white p-6 sm:p-8 flex flex-col justify-between shadow-md hover:shadow-xl transition-all border border-white/10 relative overflow-hidden group`}
             >
-              <div className="flex items-center justify-between">
+              {item.images && item.images.length > 0 && (
+                <CardImageSlider images={item.images} title={item.title} />
+              )}
+
+              <div className="flex items-center justify-between relative z-10">
                 <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-white/20 text-teal-200 backdrop-blur-md border border-white/20">
                   {item.categoryName}
                 </span>
@@ -175,7 +279,7 @@ export default function GalleryPage() {
                 </span>
               </div>
 
-              <div className="space-y-2 relative z-10">
+              <div className={`space-y-2 relative z-10 ${item.images?.length ? "pb-3" : ""}`}>
                 <h3 className="text-lg font-bold text-white group-hover:text-teal-300 transition-colors">
                   {item.title}
                 </h3>
