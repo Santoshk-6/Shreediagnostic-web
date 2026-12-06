@@ -18,18 +18,18 @@ export const TopBar = () => {
           <span className="hidden sm:inline text-slate-700">|</span>
           <div className="hidden sm:flex items-center gap-1.5 text-slate-400">
             <Clock className="w-3.5 h-3.5 text-teal-400" />
-            <span>Sample Collection: 6:00 AM – 8:00 PM (Mon–Sun)</span>
+            <span>Home Collection: 8:00 AM – 1:00 PM (Mon–Sun)</span>
           </div>
         </div>
 
         {/* Right Quick Links */}
         <div className="flex items-center gap-4 text-xs">
           <a
-            href="tel:+919876543210"
+            href="tel:+919028284747"
             className="flex items-center gap-1.5 hover:text-teal-300 transition-colors font-semibold text-white"
           >
             <Phone className="w-3.5 h-3.5 text-teal-400" />
-            <span>+91 98765 43210</span>
+            <span>+91 9028284747</span>
           </a>
         </div>
 

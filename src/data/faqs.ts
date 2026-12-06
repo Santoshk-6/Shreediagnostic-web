@@ -11,13 +11,13 @@ export const FAQ_DATA: FAQItem[] = [
     id: "faq-b1",
     category: "Booking",
     question: "How do I book a lab test or health package?",
-    answer: "You can book directly on our website by clicking 'Book a Test' or 'Book Package', choosing your preferred date, time slot, and address. You can also book via phone at +91 98765 43210 or via WhatsApp instantly."
+    answer: "You can book directly on our website by clicking 'Book a Test' or 'Book Package', choosing your preferred date, time slot, and address. You can also book via phone at +91 9028284747 or via WhatsApp (+91 7391914555) instantly."
   },
   {
     id: "faq-b2",
     category: "Booking",
     question: "Can I book a test through WhatsApp?",
-    answer: "Yes! Simply click the WhatsApp CTA button or message +91 98765 43210 with the test name and your preferred location. Our support team will assist and confirm your booking in minutes."
+    answer: "Yes! Simply click the WhatsApp CTA button or message +91 7391914555 with the test name and your preferred location. Our support team will assist and confirm your booking in minutes."
   },
   {
     id: "faq-b3",
@@ -63,7 +63,7 @@ export const FAQ_DATA: FAQItem[] = [
     id: "faq-r3",
     category: "Reports",
     question: "What if I have an inquiry or discrepancy regarding my report?",
-    answer: "Our senior pathologist helpline is available at reports@pathology.lab or +91 98765 43210. We offer complimentary pathologist consultations to explain test findings."
+    answer: "Our senior pathologist helpline is available at rajgadhospitalkk@gmail.com or +91 9028284747. We offer complimentary pathologist consultations to explain test findings."
   },
 
   // Home Collection

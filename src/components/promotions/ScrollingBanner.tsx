@@ -21,12 +21,18 @@ interface PromoItem {
   active: boolean;
 }
 
-// Only active _h posters, sourced from one place to prevent duplicates
-const H_POSTERS: PromoItem[] = (promotionsData as PromoItem[]).filter(
-  (p) => p.active !== false && p.image && p.aspect === "h"
-);
+// Only active _h posters, deduplicated by image path
+const H_POSTERS: PromoItem[] = (() => {
+  const seen = new Set<string>();
+  return (promotionsData as PromoItem[]).filter((p) => {
+    if (p.active === false || !p.image || p.aspect !== "h") return false;
+    if (seen.has(p.image)) return false;
+    seen.add(p.image);
+    return true;
+  });
+})();
 
-const SLIDE_DURATION = 5000; // ms between auto-advances
+const SLIDE_DURATION = 4000; // 4 seconds between auto-advances
 const FADE_MS        = 400;  // opacity transition duration
 
 function openBooking(title: string) {
@@ -43,19 +49,29 @@ export const ScrollingBanner = () => {
   const [visible, setVisible] = useState(true); // drives the opacity crossfade
   const [hovered, setHovered] = useState(false);
   const timerRef              = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fadeTimerRef          = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const touchStartXRef        = useRef<number | null>(null);
 
   const goTo = useCallback(
     (next: number) => {
-      if (next === idx) return;
+      const targetIdx = ((next % total) + total) % total;
+      if (targetIdx === idx) return;
+      if (fadeTimerRef.current) clearTimeout(fadeTimerRef.current);
       // Fade out → swap image → fade in
       setVisible(false);
-      setTimeout(() => {
-        setIdx(((next % total) + total) % total);
+      fadeTimerRef.current = setTimeout(() => {
+        setIdx(targetIdx);
         setVisible(true);
       }, FADE_MS);
     },
     [idx, total]
   );
+
+  useEffect(() => {
+    return () => {
+      if (fadeTimerRef.current) clearTimeout(fadeTimerRef.current);
+    };
+  }, []);
 
   const advance = useCallback(() => goTo((idx + 1) % total), [goTo, idx, total]);
 
@@ -86,6 +102,18 @@ export const ScrollingBanner = () => {
             shadow-xl cursor-pointer group"
           style={{ height: "clamp(200px, 32vw, 420px)" }}
           onClick={() => openBooking(poster.title)}
+          onTouchStart={(e) => {
+            touchStartXRef.current = e.touches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(e) => {
+            if (touchStartXRef.current === null) return;
+            const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+            const delta = endX - touchStartXRef.current;
+            touchStartXRef.current = null;
+            if (Math.abs(delta) > 40) {
+              goTo(delta < 0 ? idx + 1 : idx - 1);
+            }
+          }}
           title={`Click to book: ${poster.title}`}
         >
           {/* Poster image — full visible, no cropping */}
@@ -113,7 +141,7 @@ export const ScrollingBanner = () => {
                 className="absolute left-3 top-1/2 -translate-y-1/2
                   w-9 h-9 rounded-full bg-black/50 hover:bg-teal-700/80
                   text-white flex items-center justify-center
-                  opacity-0 group-hover:opacity-100
+                  opacity-85 sm:opacity-0 sm:group-hover:opacity-100
                   transition-all duration-200 backdrop-blur-sm border border-white/10"
                 aria-label="Previous poster"
               >
@@ -124,7 +152,7 @@ export const ScrollingBanner = () => {
                 className="absolute right-3 top-1/2 -translate-y-1/2
                   w-9 h-9 rounded-full bg-black/50 hover:bg-teal-700/80
                   text-white flex items-center justify-center
-                  opacity-0 group-hover:opacity-100
+                  opacity-85 sm:opacity-0 sm:group-hover:opacity-100
                   transition-all duration-200 backdrop-blur-sm border border-white/10"
                 aria-label="Next poster"
               >

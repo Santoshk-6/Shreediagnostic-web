@@ -26,6 +26,12 @@ import { PincodeChecker } from "@/components/search/PincodeChecker";
 import { PATHOLOGY_TESTS } from "@/data/tests";
 import { HEALTH_PACKAGES } from "@/data/packages";
 import { submitToWeb3Forms } from "@/lib/web3forms";
+import {
+  HOME_COLLECTION_SLOTS,
+  getTodayKolkataDateString,
+  validateBookingDateAndSlot,
+  isSlotExpiredForDate,
+} from "@/lib/bookingSlots";
 
 export default function HomeSampleCollectionPage() {
   const [step, setStep] = useState<"form" | "payment" | "confirmation">("form");
@@ -33,6 +39,11 @@ export default function HomeSampleCollectionPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionError, setSubmissionError] = useState("");
   const [paymentChoice, setPaymentChoice] = useState<"upi" | "pay_on_collection">("pay_on_collection");
+  const [calendarStatus, setCalendarStatus] = useState<{
+    created: boolean;
+    eventId?: string | null;
+    error?: string | null;
+  } | null>(null);
 
   const [formData, setFormData] = useState({
     patientName: "",
@@ -42,7 +53,7 @@ export default function HomeSampleCollectionPage() {
     address: "",
     pincode: "",
     date: "",
-    timeSlot: "07:00 AM - 09:00 AM",
+    timeSlot: HOME_COLLECTION_SLOTS[0] as string,
     message: ""
   });
 
@@ -57,6 +68,13 @@ export default function HomeSampleCollectionPage() {
   const handleStep1Submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
+
+    const dateSlotCheck = validateBookingDateAndSlot(formData.date, formData.timeSlot);
+    if (!dateSlotCheck.valid) {
+      setSubmissionError(dateSlotCheck.reason || "Please select a valid date and 30-minute time slot.");
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmissionError("");
 
@@ -92,12 +110,14 @@ export default function HomeSampleCollectionPage() {
   };
 
   const handleConfirmPayment = async (choice: "upi" | "pay_on_collection") => {
+    if (isSubmitting) return;
     setPaymentChoice(choice);
-    setStep("confirmation");
+    setIsSubmitting(true);
+    setCalendarStatus(null);
 
     // Register booking in backend & trigger Google Calendar event creation
     try {
-      await fetch("/api/bookings", {
+      const res = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -116,9 +136,32 @@ export default function HomeSampleCollectionPage() {
           specialInstructions: formData.message,
         }),
       });
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        setSubmissionError(data.error || "Selected slot is no longer available. Please choose another slot.");
+        setIsSubmitting(false);
+        setStep("form");
+        return;
+      }
+
+      setCalendarStatus({
+        created: Boolean(data.calendarCreated && data.calendarEventId),
+        eventId: data.calendarEventId || null,
+        error: data.calendarError || null,
+      });
     } catch (err) {
-      console.warn("Home collection backend registration warning:", err);
+      const msg = err instanceof Error ? err.message : "Network error connecting to booking service.";
+      console.warn("Home collection backend registration warning:", msg);
+      setCalendarStatus({
+        created: false,
+        eventId: null,
+        error: msg,
+      });
     }
+
+    setIsSubmitting(false);
+    setStep("confirmation");
   };
 
   const itemPrice = getSelectedItemPrice();
@@ -151,7 +194,7 @@ export default function HomeSampleCollectionPage() {
             <a href="#booking-form" className="px-8 py-3.5 rounded-2xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-black text-xs shadow-lg transition">
               Book Home Collection Now
             </a>
-            <a href="tel:+919876543210" className="px-8 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition flex items-center gap-2">
+            <a href="tel:+919028284747" className="px-8 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition flex items-center gap-2">
               <Phone className="w-4 h-4 text-teal-300" />
               <span>Call Helpline</span>
             </a>
@@ -234,7 +277,7 @@ export default function HomeSampleCollectionPage() {
                   <input
                     type="tel"
                     required
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 9028284747"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 text-xs outline-none"
@@ -308,23 +351,42 @@ export default function HomeSampleCollectionPage() {
                   <input
                     type="date"
                     required
+                    min={getTodayKolkataDateString()}
                     value={formData.date}
-                    onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                    onChange={(e) => {
+                      const newDate = e.target.value;
+                      let nextSlot = formData.timeSlot;
+                      if (isSlotExpiredForDate(newDate, nextSlot)) {
+                        const firstAvailable = HOME_COLLECTION_SLOTS.find(
+                          (s) => !isSlotExpiredForDate(newDate, s)
+                        );
+                        if (firstAvailable) nextSlot = firstAvailable;
+                      }
+                      setFormData({ ...formData, date: newDate, timeSlot: nextSlot });
+                      setSubmissionError("");
+                    }}
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-teal-600 text-xs outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">Time Slot *</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">Pickup Time Slot (8:00 AM – 1:00 PM) *</label>
                   <select
                     value={formData.timeSlot}
-                    onChange={(e) => setFormData({ ...formData, timeSlot: e.target.value })}
+                    onChange={(e) => {
+                      setFormData({ ...formData, timeSlot: e.target.value });
+                      setSubmissionError("");
+                    }}
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs outline-none bg-white"
                   >
-                    <option value="06:30 AM - 08:30 AM">06:30 AM - 08:30 AM (Fasting Ideal)</option>
-                    <option value="08:30 AM - 10:30 AM">08:30 AM - 10:30 AM</option>
-                    <option value="10:30 AM - 01:00 PM">10:30 AM - 01:00 PM</option>
-                    <option value="02:00 PM - 05:00 PM">02:00 PM - 05:00 PM</option>
+                    {HOME_COLLECTION_SLOTS.map((slot) => {
+                      const expired = isSlotExpiredForDate(formData.date, slot);
+                      return (
+                        <option key={slot} value={slot} disabled={expired}>
+                          {slot} {expired ? "(Expired)" : ""}
+                        </option>
+                      );
+                    })}
                   </select>
                 </div>
               </div>
@@ -515,6 +577,15 @@ export default function HomeSampleCollectionPage() {
                 </div>
               </div>
 
+              {calendarStatus && !calendarStatus.created && (
+                <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs max-w-lg mx-auto text-left">
+                  <p className="font-bold">Calendar Sync Notice:</p>
+                  <p className="mt-0.5 text-[11px]">
+                    Your request is recorded, but Google Calendar sync reported: {calendarStatus.error || "Unable to create calendar event."} Please share your Booking ID on WhatsApp (+91 7391914555) for immediate confirmation.
+                  </p>
+                </div>
+              )}
+
               {/* WhatsApp Action */}
               <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 max-w-lg mx-auto text-left shadow-xs">
                 <div className="space-y-0.5 min-w-0">
@@ -529,7 +600,7 @@ export default function HomeSampleCollectionPage() {
                   </p>
                 </div>
                 <a
-                  href={`https://wa.me/919876543210?text=${encodeURIComponent(
+                  href={`https://wa.me/917391914555?text=${encodeURIComponent(
                     paymentChoice === "upi"
                       ? `*Shree Diagnostic Center - Home Collection Payment Verification*\n\nBooking ID: ${bookingId}\nPatient Name: ${formData.patientName}\nMobile: ${formData.phone}\nAddress: ${formData.address} (${formData.pincode})\nTest: ${formData.selectedItem}\nAmount: ₹${itemPrice}\nPayment: Advance UPI\n\n[Please find attached UPI payment screenshot for verification]`
                       : `*Shree Diagnostic Center - Home Collection Booking*\n\nBooking ID: ${bookingId}\nPatient Name: ${formData.patientName}\nMobile: ${formData.phone}\nAddress: ${formData.address} (${formData.pincode})\nTest: ${formData.selectedItem}\nAmount: ₹${itemPrice}\nPayment Mode: Pay upon Arrival\nScheduled: ${formData.date || "Scheduled Date"} (${formData.timeSlot})`

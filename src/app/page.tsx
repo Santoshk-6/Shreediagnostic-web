@@ -324,17 +324,17 @@ export default function HomePage() {
               {/* Call & WhatsApp Quick Trigger Bar */}
               <div className="pt-2 flex items-center justify-center lg:justify-start gap-6 text-xs text-slate-300 font-medium">
                 <a
-                  href="tel:+919876543210"
+                  href="tel:+919028284747"
                   className="flex items-center gap-2 hover:text-teal-300 transition-colors group"
                 >
                   <div className="w-9 h-9 rounded-xl bg-teal-500/20 group-hover:bg-teal-500/30 flex items-center justify-center text-teal-300 transition-colors">
                     <Phone className="w-4 h-4" />
                   </div>
-                  <span>Call: +91 98765 43210</span>
+                  <span>Call: +91 9028284747</span>
                 </a>
 
                 <a
-                  href="https://wa.me/919876543210"
+                  href="https://wa.me/917391914555"
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-2 hover:text-emerald-300 transition-colors group"
@@ -558,7 +558,7 @@ export default function HomePage() {
               </div>
               <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white border border-slate-200">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>Morning Slots: 6:00 AM – 11:00 AM</span>
+                <span>Morning Slots: 8:00 AM – 1:00 PM</span>
               </div>
               <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white border border-slate-200">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
@@ -574,7 +574,7 @@ export default function HomePage() {
                 Schedule Home Collection
               </Link>
               <a
-                href="tel:+919876543210"
+                href="tel:+919028284747"
                 className="w-full sm:w-auto px-7 py-3.5 rounded-2xl border border-slate-300 text-slate-800 font-bold text-xs hover:bg-slate-100 transition text-center flex items-center justify-center gap-2"
               >
                 <Phone className="w-4 h-4 text-teal-700" />

@@ -5,9 +5,9 @@ import { Phone, MessageCircle } from "lucide-react";
 
 // CLINIC OFFICIAL CONTACT DETAILS (Verify with clinic owner before production deployment)
 export const CLINIC_CONTACT_CONFIG = {
-  phoneNumber: "+919876543210",
-  phoneDisplay: "+91 98765 43210",
-  whatsappNumber: "919876543210",
+  phoneNumber: "+919028284747",
+  phoneDisplay: "+91 9028284747",
+  whatsappNumber: "917391914555",
   whatsappDefaultMessage:
     "Hello Shree Diagnostic Center, I would like to enquire about a diagnostic test / home collection booking.",
 };

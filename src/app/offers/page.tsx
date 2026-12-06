@@ -167,7 +167,9 @@ export default function OffersPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {promotionsData.map((promo) => (
+          {promotionsData
+            .filter((promo, idx, arr) => promo.active !== false && arr.findIndex((p) => p.image === promo.image) === idx)
+            .map((promo) => (
             <div
               key={promo.id}
               className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group"

@@ -27,6 +27,12 @@ import { PATHOLOGY_TESTS } from "@/data/tests";
 import { HEALTH_PACKAGES } from "@/data/packages";
 import { submitToWeb3Forms } from "@/lib/web3forms";
 import { PHYSICAL_BRANCHES } from "@/data/locations";
+import {
+  HOME_COLLECTION_SLOTS,
+  getTodayKolkataDateString,
+  validateBookingDateAndSlot,
+  isSlotExpiredForDate,
+} from "@/lib/bookingSlots";
 
 interface BookingModalProps {
   isOpen?: boolean;
@@ -64,11 +70,17 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [pincode, setPincode] = useState("");
   const [selectedBranch, setSelectedBranch] = useState(PHYSICAL_BRANCHES[0].name);
   const [preferredDate, setPreferredDate] = useState("");
-  const [preferredTime, setPreferredTime] = useState("06:30 AM - 08:30 AM");
+  const [preferredTime, setPreferredTime] = useState<string>(HOME_COLLECTION_SLOTS[0]);
+  const [slotError, setSlotError] = useState("");
   const [bookingId, setBookingId] = useState("");
   const [paymentChoice, setPaymentChoice] = useState<"upi" | "pay_on_collection">("pay_on_collection");
   const [submissionFailed, setSubmissionFailed] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [calendarStatus, setCalendarStatus] = useState<{
+    created: boolean;
+    eventId?: string | null;
+    error?: string | null;
+  } | null>(null);
 
   const isModalOpen = isOpen || selfOpen;
 
@@ -142,6 +154,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   // STEP 1 -> STEP 2
   const handleStep1Submit = (e: React.FormEvent) => {
     e.preventDefault();
+    const check = validateBookingDateAndSlot(preferredDate, preferredTime);
+    if (!check.valid) {
+      setSlotError(check.reason || "Please select a valid date and time slot.");
+      return;
+    }
+    setSlotError("");
     setStep("payment");
   };
 
@@ -151,6 +169,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     setPaymentChoice(choice);
     setStep("processing");
     setSubmissionFailed(false);
+    setCalendarStatus(null);
     setIsSubmitting(true);
 
     const generatedId = "SHREE-" + Math.floor(100000 + Math.random() * 900000);
@@ -158,9 +177,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     const activeBranchInfo = PHYSICAL_BRANCHES.find((b) => b.name === selectedBranch);
     const resolvedAddress = collectionType === "home" ? address : `Walk-in Branch: ${selectedBranch} (${activeBranchInfo?.address || ""})`;
 
-    // 1. Submit to Next.js backend API (Validates slot capacity + creates Google Calendar appointment event)
+    // 1. Submit to Next.js backend API (Validates date/slot + capacity + creates Google Calendar appointment event)
     try {
-      await fetch("/api/bookings", {
+      const apiRes = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -178,8 +197,28 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           paymentMethod: choice,
         }),
       });
+      const apiData = await apiRes.json();
+
+      if (!apiRes.ok || !apiData.success) {
+        setSlotError(apiData.error || "Selected slot is unavailable. Please choose another date or time slot.");
+        setIsSubmitting(false);
+        setStep("details");
+        return;
+      }
+
+      setCalendarStatus({
+        created: Boolean(apiData.calendarCreated && apiData.calendarEventId),
+        eventId: apiData.calendarEventId || null,
+        error: apiData.calendarError || null,
+      });
     } catch (apiErr) {
-      console.warn("Backend booking API warning:", apiErr);
+      const msg = apiErr instanceof Error ? apiErr.message : "Network error connecting to booking service.";
+      console.warn("Backend booking API warning:", msg);
+      setCalendarStatus({
+        created: false,
+        eventId: null,
+        error: msg,
+      });
     }
 
     // 2. Fire Web3Forms email notification (independent, non-blocking)
@@ -559,8 +598,18 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       type="date"
                       required
                       value={preferredDate}
-                      onChange={(e) => setPreferredDate(e.target.value)}
-                      min={new Date().toISOString().split("T")[0]}
+                      onChange={(e) => {
+                        const newDate = e.target.value;
+                        setPreferredDate(newDate);
+                        setSlotError("");
+                        if (isSlotExpiredForDate(newDate, preferredTime)) {
+                          const firstAvailable = HOME_COLLECTION_SLOTS.find(
+                            (s) => !isSlotExpiredForDate(newDate, s)
+                          );
+                          if (firstAvailable) setPreferredTime(firstAvailable);
+                        }
+                      }}
+                      min={getTodayKolkataDateString()}
                       className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm outline-none focus:border-teal-600 bg-white"
                     />
                   </div>
@@ -568,24 +617,36 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 block mb-1">
-                    Sample Pickup Time Slot *
+                    Sample Pickup Time Slot (8:00 AM – 1:00 PM) *
                   </label>
                   <div className="relative">
                     <Clock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                     <select
                       value={preferredTime}
-                      onChange={(e) => setPreferredTime(e.target.value)}
+                      onChange={(e) => {
+                        setPreferredTime(e.target.value);
+                        setSlotError("");
+                      }}
                       className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm outline-none focus:border-teal-600 bg-white"
                     >
-                      <option value="06:30 AM - 08:30 AM">06:30 AM - 08:30 AM (Fasting Preferred)</option>
-                      <option value="08:30 AM - 10:30 AM">08:30 AM - 10:30 AM (Morning)</option>
-                      <option value="10:30 AM - 12:30 PM">10:30 AM - 12:30 PM (Mid-day)</option>
-                      <option value="04:00 PM - 06:00 PM">04:00 PM - 06:00 PM (Evening)</option>
-                      <option value="06:00 PM - 08:00 PM">06:00 PM - 08:00 PM (Late Evening)</option>
+                      {HOME_COLLECTION_SLOTS.map((slot) => {
+                        const expired = isSlotExpiredForDate(preferredDate, slot);
+                        return (
+                          <option key={slot} value={slot} disabled={expired}>
+                            {slot} {expired ? "(Expired)" : ""}
+                          </option>
+                        );
+                      })}
                     </select>
                   </div>
                 </div>
               </div>
+
+              {slotError && (
+                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+                  {slotError}
+                </div>
+              )}
 
               {/* Form Action Buttons */}
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
@@ -834,6 +895,15 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </div>
               </div>
 
+              {calendarStatus && !calendarStatus.created && (
+                <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+                  <p className="font-bold">Calendar Sync Notice:</p>
+                  <p className="mt-0.5 text-[11px]">
+                    Your booking is saved, but Google Calendar sync reported: {calendarStatus.error || "Unable to create calendar event."} Please share your Booking ID on WhatsApp (+91 7391914555) so our team can confirm your slot.
+                  </p>
+                </div>
+              )}
+
               {/* WhatsApp Direct Action for Payment Verification / Instant Updates */}
               <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
                 <div className="space-y-0.5 min-w-0">
@@ -846,7 +916,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   </p>
                 </div>
                 <a
-                  href={`https://wa.me/919876543210?text=${encodeURIComponent(
+                  href={`https://wa.me/917391914555?text=${encodeURIComponent(
                     `*Shree Diagnostic Center - Booking Confirmation*\n\nBooking ID: ${bookingId}\nPatient Name: ${patientName}\nMobile: ${phone}\nInvestigation: ${selectedItemName}\nAmount: ₹${itemPrice}\nPayment Mode: ${paymentChoice === "upi" ? "Advance UPI" : "Pay at Collection"}\nScheduled Slot: ${preferredDate || "Scheduled Date"} (${preferredTime})\n\n[Please verify my appointment]`
                   )}`}
                   target="_blank"

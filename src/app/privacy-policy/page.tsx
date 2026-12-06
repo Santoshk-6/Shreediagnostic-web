@@ -54,7 +54,7 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-2">
           <h2 className="text-sm font-bold text-slate-900">5. Contact Privacy Officer</h2>
           <p>
-            If you have questions regarding data privacy or wish to request report deletion, contact privacy@shreediagnostic.com or +91 98765 43210.
+            If you have questions regarding data privacy or wish to request report deletion, contact rajgadhospitalkk@gmail.com or +91 9028284747.
           </p>
         </section>
 

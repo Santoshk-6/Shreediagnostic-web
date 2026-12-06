@@ -166,20 +166,20 @@ export const PincodeChecker = () => {
 
             <div className="pt-2 border-t border-rose-900/60 flex flex-wrap gap-2">
               <a
-                href="tel:+919876543210"
+                href="tel:+919028284747"
                 className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold flex items-center gap-1.5 transition"
               >
                 <Phone className="w-3 h-3 text-rose-300" />
-                <span>Call Helpline: +91 98765 43210</span>
+                <span>Call Helpline: +91 9028284747</span>
               </a>
               <a
-                href="https://wa.me/919876543210"
+                href="https://wa.me/917391914555"
                 target="_blank"
                 rel="noreferrer"
                 className="px-3 py-1.5 rounded-lg bg-emerald-900/60 hover:bg-emerald-900 text-emerald-200 text-[11px] font-bold flex items-center gap-1.5 transition"
               >
                 <MessageSquare className="w-3 h-3 text-emerald-400" />
-                <span>WhatsApp Query</span>
+                <span>WhatsApp Query (+91 7391914555)</span>
               </a>
             </div>
           </div>

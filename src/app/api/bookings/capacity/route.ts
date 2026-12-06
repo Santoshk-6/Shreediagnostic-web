@@ -17,12 +17,13 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  const result = validateSlotCapacity(date, time, mode);
+  const result = await validateSlotCapacity(date, time, mode);
   return NextResponse.json({
     success: true,
     allowed: result.allowed,
     currentCount: result.currentCount,
     maxAllowed: result.maxAllowed,
     remainingSlots: Math.max(0, result.maxAllowed - result.currentCount),
+    source: result.source,
   });
 }

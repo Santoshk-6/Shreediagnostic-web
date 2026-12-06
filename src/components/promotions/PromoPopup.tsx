@@ -17,11 +17,17 @@ interface Promotion {
   badgeColor?: string;
 }
 
-// Static promotions data: ONLY vertical (_v) and horizontal (_h) posters. Square (_s) images are excluded.
+// Static promotions data: ONLY vertical (_v) and horizontal (_h) posters, deduplicated by image path.
 const ALL_PROMOTIONS = promotionsData as Promotion[];
-const POPUP_ELIGIBLE_PROMOS = ALL_PROMOTIONS.filter(
-  (p) => p.active !== false && p.image && (p.aspect === "v" || p.aspect === "h")
-);
+const POPUP_ELIGIBLE_PROMOS = (() => {
+  const seen = new Set<string>();
+  return ALL_PROMOTIONS.filter((p) => {
+    if (p.active === false || !p.image || (p.aspect !== "v" && p.aspect !== "h")) return false;
+    if (seen.has(p.image)) return false;
+    seen.add(p.image);
+    return true;
+  });
+})();
 const TOTAL_POSTERS = POPUP_ELIGIBLE_PROMOS.length;
 
 // Exact required timings

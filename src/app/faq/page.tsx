@@ -134,7 +134,7 @@ export default function FAQPage() {
               <HelpCircle className="w-10 h-10 text-slate-400 mx-auto" />
               <h3 className="text-base font-bold text-slate-800">No matching questions found</h3>
               <p className="text-xs text-slate-500">
-                Need immediate assistance? Connect with our 24/7 patient support helpline at +91 98765 43210.
+                Need immediate assistance? Connect with our 24/7 patient support helpline at +91 9028284747.
               </p>
             </div>
           )}
@@ -152,7 +152,7 @@ export default function FAQPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <a
-              href="tel:+919876543210"
+              href="tel:+919028284747"
               className="p-4 rounded-2xl bg-slate-800 hover:bg-slate-750 border border-slate-700 flex items-center gap-3 transition"
             >
               <div className="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center font-bold">
@@ -160,12 +160,12 @@ export default function FAQPage() {
               </div>
               <div>
                 <span className="text-xs text-slate-400 block">Phone Support Helpline</span>
-                <span className="text-sm font-bold text-white">+91 98765 43210</span>
+                <span className="text-sm font-bold text-white">+91 9028284747</span>
               </div>
             </a>
 
             <a
-              href="https://wa.me/919876543210"
+              href="https://wa.me/917391914555"
               target="_blank"
               rel="noreferrer"
               className="p-4 rounded-2xl bg-slate-800 hover:bg-slate-750 border border-slate-700 flex items-center gap-3 transition"

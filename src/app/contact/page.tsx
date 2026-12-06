@@ -157,12 +157,12 @@ export default function ContactPage() {
                   <div className="flex items-center gap-2">
                     <Phone className={`w-3.5 h-3.5 shrink-0 ${b.isMainBranch ? "text-teal-300" : "text-teal-700"}`} />
                     <a
-                      href="tel:+919876543210"
+                      href="tel:+919028284747"
                       className={`font-semibold hover:underline ${
                         b.isMainBranch ? "text-teal-300" : "text-teal-700"
                       }`}
                     >
-                      +91 98765 43210
+                      +91 9028284747
                     </a>
                   </div>
                 </div>
@@ -200,8 +200,8 @@ export default function ContactPage() {
             </div>
             <div>
               <span className="text-[10px] font-bold uppercase text-slate-400">Phone Helpline</span>
-              <p className="text-sm font-black text-slate-900 mt-0.5">+91 98765 43210</p>
-              <a href="tel:+919876543210" className="text-xs text-teal-700 font-bold hover:underline">Call Directly →</a>
+              <p className="text-sm font-black text-slate-900 mt-0.5">+91 9028284747</p>
+              <a href="tel:+919028284747" className="text-xs text-teal-700 font-bold hover:underline">Call Directly →</a>
             </div>
           </div>
 
@@ -211,8 +211,8 @@ export default function ContactPage() {
             </div>
             <div>
               <span className="text-[10px] font-bold uppercase text-slate-400">WhatsApp Support</span>
-              <p className="text-sm font-black text-slate-900 mt-0.5">+91 98765 43210</p>
-              <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer" className="text-xs text-emerald-700 font-bold hover:underline">Chat on WhatsApp →</a>
+              <p className="text-sm font-black text-slate-900 mt-0.5">+91 7391914555</p>
+              <a href="https://wa.me/917391914555" target="_blank" rel="noreferrer" className="text-xs text-emerald-700 font-bold hover:underline">Chat on WhatsApp →</a>
             </div>
           </div>
 
@@ -222,8 +222,8 @@ export default function ContactPage() {
             </div>
             <div>
               <span className="text-[10px] font-bold uppercase text-slate-400">Official Email</span>
-              <p className="text-sm font-black text-slate-900 mt-0.5">care@shreediagnostic.com</p>
-              <a href="mailto:care@shreediagnostic.com" className="text-xs text-teal-700 font-bold hover:underline">Send Email →</a>
+              <p className="text-sm font-black text-slate-900 mt-0.5">rajgadhospitalkk@gmail.com</p>
+              <a href="mailto:rajgadhospitalkk@gmail.com" className="text-xs text-teal-700 font-bold hover:underline">Send Email →</a>
             </div>
           </div>
         </div>
@@ -262,7 +262,7 @@ export default function ContactPage() {
                   <input
                     type="tel"
                     required
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 9028284747"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-teal-600 text-xs outline-none"

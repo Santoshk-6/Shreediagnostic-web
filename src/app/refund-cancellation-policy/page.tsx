@@ -33,7 +33,7 @@ export default function RefundCancellationPolicyPage() {
         <section className="space-y-2">
           <h2 className="text-sm font-bold text-slate-900">2. Rescheduling Appointments</h2>
           <p>
-            You can reschedule your home sample pickup date or time slot at no extra cost by calling +91 98765 43210 or messaging via WhatsApp.
+            You can reschedule your home sample pickup date or time slot at no extra cost by calling +91 9028284747 or messaging via WhatsApp (+91 7391914555).
           </p>
         </section>
 

@@ -293,7 +293,7 @@ function ResourcesContent() {
 
             {filteredFaqs.length === 0 && (
               <div className="p-8 text-center text-slate-400 text-sm">
-                No matching questions found. Call our helpline at +91 98765 43210 for live support.
+                No matching questions found. Call our helpline at +91 9028284747 for live support.
               </div>
             )}
           </div>

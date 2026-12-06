@@ -1,5 +1,8 @@
 import { google, calendar_v3 } from "googleapis";
 import { BookingRecord } from "@/lib/types/booking";
+import { parseSlotToIso, normalizeSlotLabel } from "@/lib/bookingSlots";
+
+export { parseSlotToIso };
 
 const TIMEZONE = process.env.TZ || "Asia/Kolkata";
 
@@ -26,65 +29,15 @@ export function getCalendarId(): string {
 export function normalizePrivateKey(rawKey?: string): string {
   if (!rawKey) return "";
   let key = rawKey.trim();
-  // Strip surrounding quotes if present
   if (
     (key.startsWith('"') && key.endsWith('"')) ||
     (key.startsWith("'") && key.endsWith("'"))
   ) {
     key = key.slice(1, -1);
   }
-  // Replace literal '\n' sequences with real newline characters
   key = key.replace(/\\n/g, "\n");
-  // Normalize Windows CRLF to LF
   key = key.replace(/\r\n/g, "\n");
   return key.trim();
-}
-
-/**
- * Parses time slots like "06:00 PM - 08:00 PM" or "06:30 AM - 08:30 AM"
- * on date "YYYY-MM-DD" into ISO strings with Asia/Kolkata (+05:30) offset.
- */
-export function parseSlotToIso(
-  dateStr: string,
-  timeSlotStr: string
-): { startIso: string; endIso: string } {
-  let startHour = 9;
-  let startMin = 0;
-  let endHour = 11;
-  let endMin = 0;
-
-  try {
-    const parts = (timeSlotStr || "").split("-").map((p) => p.trim());
-    if (parts.length === 2) {
-      const parseTime = (t: string) => {
-        const cleaned = t.trim();
-        const [timePart, meridiem] = cleaned.split(/\s+/);
-        const [hStr, mStr] = timePart.split(":");
-        let h = parseInt(hStr, 10);
-        const m = parseInt(mStr, 10) || 0;
-        if (meridiem && meridiem.toUpperCase() === "PM" && h < 12) h += 12;
-        if (meridiem && meridiem.toUpperCase() === "AM" && h === 12) h = 0;
-        return { h, m };
-      };
-
-      const s = parseTime(parts[0]);
-      const e = parseTime(parts[1]);
-      if (!isNaN(s.h) && !isNaN(e.h)) {
-        startHour = s.h;
-        startMin = s.m;
-        endHour = e.h;
-        endMin = e.m;
-      }
-    }
-  } catch (err) {
-    console.warn("Time slot parsing fallback for:", timeSlotStr, err);
-  }
-
-  const pad = (n: number) => String(n).padStart(2, "0");
-  const startIso = `${dateStr}T${pad(startHour)}:${pad(startMin)}:00+05:30`;
-  const endIso = `${dateStr}T${pad(endHour)}:${pad(endMin)}:00+05:30`;
-
-  return { startIso, endIso };
 }
 
 /**
@@ -120,10 +73,8 @@ export function getCalendarClient(): calendar_v3.Calendar | null {
  * Builds Google Calendar Event payload according to clinical appointment specs.
  */
 export function buildCalendarEventPayload(booking: BookingRecord): calendar_v3.Schema$Event {
-  const { startIso, endIso } = parseSlotToIso(
-    booking.preferredDate,
-    booking.preferredTime
-  );
+  const normalizedSlot = normalizeSlotLabel(booking.preferredTime);
+  const { startIso, endIso } = parseSlotToIso(booking.preferredDate, normalizedSlot);
 
   const modeLabel =
     booking.collectionType === "home" ? "Home Collection" : "Central Lab Walk-in";
@@ -143,10 +94,10 @@ export function buildCalendarEventPayload(booking: BookingRecord): calendar_v3.S
     `📍 Collection Mode: ${modeLabel}`,
     booking.collectionType === "home"
       ? `🏠 Doorstep Address: ${booking.address || "N/A"}`
-      : null,
-    `📮 Locality Pincode: ${booking.pincode}`,
+      : `🏥 Branch / Location: ${booking.address || "Main Branch – Khed Shivapur"}`,
+    `📮 Locality Pincode: ${booking.pincode || "N/A"}`,
     `🗓️ Scheduled Date: ${booking.preferredDate}`,
-    `⏰ Time Slot: ${booking.preferredTime}`,
+    `⏰ Time Slot: ${normalizedSlot}`,
     `💳 Payment Mode: ${
       booking.paymentMethod === "upi"
         ? "Advance UPI"
@@ -155,7 +106,7 @@ export function buildCalendarEventPayload(booking: BookingRecord): calendar_v3.S
     `📝 Special Instructions: ${booking.specialInstructions || "None"}`,
     `⚡ Status: ${booking.status.toUpperCase()}`,
     `--------------------------------------------------`,
-    `Direct Clinic Contact: +91 98765 43210 / care@shreediagnostic.com`,
+    `Direct Clinic Contact: +91 9028284747 | WhatsApp: +91 7391914555 | rajgadhospitalkk@gmail.com`,
   ]
     .filter(Boolean)
     .join("\n");
@@ -163,7 +114,8 @@ export function buildCalendarEventPayload(booking: BookingRecord): calendar_v3.S
   const location =
     booking.collectionType === "home"
       ? `${booking.address || ""}, Pincode: ${booking.pincode}`.trim()
-      : "Shree Diagnostic Center Central Reference Lab, Medical Enclave, 110001";
+      : booking.address ||
+        "Shree Diagnostic Center – Main Branch, At Post Khed Shivapur, Tal. Haveli, Sulochana Nivas, Ground Floor, Shop No. 1 – 412205";
 
   return {
     summary,
@@ -177,12 +129,21 @@ export function buildCalendarEventPayload(booking: BookingRecord): calendar_v3.S
       dateTime: endIso,
       timeZone: TIMEZONE,
     },
+    extendedProperties: {
+      private: {
+        bookingId: booking.id,
+        collectionType: booking.collectionType,
+        preferredDate: booking.preferredDate,
+        preferredTime: normalizedSlot,
+        status: booking.status,
+      },
+    },
     reminders: {
       useDefault: false,
       overrides: [
-        { method: "email", minutes: 24 * 60 }, // 1 day before
-        { method: "popup", minutes: 60 }, // 1 hour before
-        { method: "popup", minutes: 15 }, // 15 mins before
+        { method: "email", minutes: 24 * 60 },
+        { method: "popup", minutes: 60 },
+        { method: "popup", minutes: 15 },
       ],
     },
   };
@@ -194,10 +155,112 @@ export interface CalendarEventResult {
   htmlLink?: string;
   error?: string;
   calendarIdUsed?: string;
+  alreadyExisted?: boolean;
 }
 
 /**
- * Creates an event in Google Calendar with retry handling and detailed diagnostics.
+ * Looks up an existing Google Calendar event by bookingId extended property
+ * to prevent duplicate events across retries and serverless instances.
+ */
+export async function findExistingCalendarEventByBookingId(
+  bookingId: string
+): Promise<{ eventId: string; htmlLink?: string } | null> {
+  const calendarId = getCalendarId();
+  const calendar = getCalendarClient();
+  if (!calendar || !calendarId) return null;
+
+  try {
+    const res = await calendar.events.list({
+      calendarId,
+      privateExtendedProperty: [`bookingId=${bookingId}`],
+      singleEvents: true,
+      maxResults: 5,
+    });
+
+    const active = (res.data.items || []).find((ev) => ev.status !== "cancelled" && ev.id);
+    if (active && active.id) {
+      return { eventId: active.id, htmlLink: active.htmlLink || undefined };
+    }
+  } catch (err) {
+    console.warn("[Google Calendar] Lookup by bookingId warning:", err);
+  }
+  return null;
+}
+
+/**
+ * Counts existing active events in Google Calendar for a specific date, 30-min slot, and collection mode.
+ * Acts as a persistent, serverless-safe slot occupancy check.
+ */
+export async function countCalendarBookingsInSlot(
+  dateStr: string,
+  timeSlot: string,
+  collectionType: "home" | "lab",
+  excludeBookingId?: string
+): Promise<{ success: boolean; bookingIds: string[]; count: number; error?: string }> {
+  const calendarId = getCalendarId();
+  const calendar = getCalendarClient();
+  if (!calendar || !calendarId) {
+    return {
+      success: false,
+      bookingIds: [],
+      count: 0,
+      error: "Google Calendar client not initialized.",
+    };
+  }
+
+  try {
+    const { startIso, endIso } = parseSlotToIso(dateStr, timeSlot);
+    const res = await calendar.events.list({
+      calendarId,
+      timeMin: startIso,
+      timeMax: endIso,
+      singleEvents: true,
+      maxResults: 100,
+    });
+
+    const items = res.data.items || [];
+    const matchingBookingIds: string[] = [];
+
+    for (const ev of items) {
+      if (ev.status === "cancelled") continue;
+
+      const priv = ev.extendedProperties?.private || {};
+      const evBookingId = priv.bookingId || ev.id || "";
+      if (excludeBookingId && evBookingId === excludeBookingId) continue;
+
+      const evMode = priv.collectionType;
+      const summary = ev.summary || "";
+      const isModeMatch = evMode
+        ? evMode === collectionType
+        : collectionType === "home"
+        ? summary.startsWith("Home Collection")
+        : summary.startsWith("Central Lab Walk-in");
+
+      if (!isModeMatch) continue;
+
+      if (ev.start?.dateTime) {
+        const evStartMs = new Date(ev.start.dateTime).getTime();
+        const slotStartMs = new Date(startIso).getTime();
+        if (Math.abs(evStartMs - slotStartMs) < 60 * 1000) {
+          matchingBookingIds.push(evBookingId);
+        }
+      }
+    }
+
+    return {
+      success: true,
+      bookingIds: matchingBookingIds,
+      count: matchingBookingIds.length,
+    };
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
+    console.warn("[Google Calendar] Slot count query warning:", msg);
+    return { success: false, bookingIds: [], count: 0, error: msg };
+  }
+}
+
+/**
+ * Creates an event in Google Calendar with duplicate-prevention and retry handling.
  */
 export async function createCalendarEvent(
   booking: BookingRecord
@@ -206,7 +269,7 @@ export async function createCalendarEvent(
 
   if (!calendarId || calendarId === "YOUR_ACTUAL_CALENDAR_ID") {
     const err =
-      "GOOGLE_CALENDAR_ID is not configured in .env.local. Please provide the calendar ID from Google Calendar Settings -> Integrate Calendar.";
+      "GOOGLE_CALENDAR_ID is not configured. Please set the calendar ID from Google Calendar Settings.";
     console.error("[Google Calendar]", err);
     return { success: false, error: err, calendarIdUsed: calendarId };
   }
@@ -219,9 +282,20 @@ export async function createCalendarEvent(
     return { success: false, error: err, calendarIdUsed: calendarId };
   }
 
+  // Check if an event for this booking ID already exists before creating (safe retry)
+  const existing = await findExistingCalendarEventByBookingId(booking.id);
+  if (existing) {
+    return {
+      success: true,
+      eventId: existing.eventId,
+      htmlLink: existing.htmlLink,
+      calendarIdUsed: calendarId,
+      alreadyExisted: true,
+    };
+  }
+
   const eventPayload = buildCalendarEventPayload(booking);
 
-  // Retry up to 2 times for transient network/rate issues
   let lastError = "";
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
@@ -230,9 +304,13 @@ export async function createCalendarEvent(
         requestBody: eventPayload,
       });
 
+      if (!res.data.id) {
+        throw new Error("Google Calendar API returned success without an event ID.");
+      }
+
       return {
         success: true,
-        eventId: res.data.id || undefined,
+        eventId: res.data.id,
         htmlLink: res.data.htmlLink || undefined,
         calendarIdUsed: calendarId,
       };
@@ -244,6 +322,20 @@ export async function createCalendarEvent(
         msg
       );
 
+      // Re-check if the first attempt succeeded before timeout/network drop
+      if (attempt === 1) {
+        const maybeCreated = await findExistingCalendarEventByBookingId(booking.id);
+        if (maybeCreated) {
+          return {
+            success: true,
+            eventId: maybeCreated.eventId,
+            htmlLink: maybeCreated.htmlLink,
+            calendarIdUsed: calendarId,
+            alreadyExisted: true,
+          };
+        }
+      }
+
       // If error is 404 (calendar not found / not shared) or 403 (permission denied), no point retrying
       if (
         msg.includes("Not Found") ||
@@ -254,7 +346,6 @@ export async function createCalendarEvent(
         break;
       }
 
-      // Small backoff before retry
       if (attempt < 2) {
         await new Promise((r) => setTimeout(r, 600));
       }

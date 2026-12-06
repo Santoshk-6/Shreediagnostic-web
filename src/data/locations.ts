@@ -31,7 +31,7 @@ export const PHYSICAL_BRANCHES: BranchLocation[] = [
     landmark: "Sulochana Nivas, Ground Floor, Shop No. 1",
     pincode: "412205",
     city: "Pune District",
-    phone: "+91 98765 43210",
+    phone: "+91 9028284747",
     timing: "Monday – Sunday: 6:30 AM – 8:30 PM (365 Days)",
     isMainBranch: true
   },
@@ -43,7 +43,7 @@ export const PHYSICAL_BRANCHES: BranchLocation[] = [
     landmark: "Kondhanpur Phata",
     pincode: "412205",
     city: "Pune District",
-    phone: "+91 98765 43210",
+    phone: "+91 9028284747",
     timing: "24/7 Emergency & Daily OPD: 7:00 AM – 9:00 PM",
     isMainBranch: false
   },
@@ -55,7 +55,7 @@ export const PHYSICAL_BRANCHES: BranchLocation[] = [
     landmark: "Near Sai Sneh Hospital & Aadarsh Medical",
     pincode: "411046",
     city: "Pune City",
-    phone: "+91 98765 43210",
+    phone: "+91 9028284747",
     timing: "Monday – Sunday: 7:00 AM – 8:30 PM",
     isMainBranch: false
   },
@@ -67,7 +67,7 @@ export const PHYSICAL_BRANCHES: BranchLocation[] = [
     landmark: "Opposite Sirimiri Hotel, Behind Panchatirm Society",
     pincode: "411048",
     city: "Pune City",
-    phone: "+91 98765 43210",
+    phone: "+91 9028284747",
     timing: "Monday – Sunday: 7:00 AM – 8:00 PM",
     isMainBranch: false
   }

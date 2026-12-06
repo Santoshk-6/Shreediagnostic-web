@@ -142,11 +142,11 @@ export const Footer = () => {
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-teal-400 shrink-0" />
-                <a href="tel:+919876543210" className="hover:text-white transition-colors">+91 98765 43210</a>
+                <a href="tel:+919028284747" className="hover:text-white transition-colors">+91 9028284747</a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-teal-400 shrink-0" />
-                <a href="mailto:contact@shreediagnostic.com" className="hover:text-white transition-colors">contact@shreediagnostic.com</a>
+                <a href="mailto:rajgadhospitalkk@gmail.com" className="hover:text-white transition-colors">rajgadhospitalkk@gmail.com</a>
               </div>
               <div className="flex items-start gap-2.5">
                 <Clock className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />

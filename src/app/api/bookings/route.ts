@@ -10,8 +10,10 @@ import {
   createCalendarEvent,
   updateCalendarEvent,
   deleteCalendarEvent,
+  findExistingCalendarEventByBookingId,
   CalendarEventResult,
 } from "@/lib/googleCalendar";
+import { validateBookingDateAndSlot, normalizeSlotLabel } from "@/lib/bookingSlots";
 import { BookingRecord } from "@/lib/types/booking";
 
 /**
@@ -44,28 +46,23 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 1. Capacity Validation
-    const capacityCheck = validateSlotCapacity(
-      preferredDate,
-      preferredTime,
-      collectionType || "home",
-      id
-    );
+    const normalizedTime = normalizeSlotLabel(preferredTime);
+    const mode = (collectionType || "home") as "home" | "lab";
 
-    if (!capacityCheck.allowed) {
+    // 1. Validate Date & 30-Minute Pickup Slot (reject past dates & expired slots)
+    const dateSlotCheck = validateBookingDateAndSlot(preferredDate, normalizedTime);
+    if (!dateSlotCheck.valid) {
       return NextResponse.json(
         {
           success: false,
-          error: `Selected slot (${preferredTime}) on ${preferredDate} is fully booked. Please select another slot.`,
-          capacityExceeded: true,
-          currentCount: capacityCheck.currentCount,
-          maxAllowed: capacityCheck.maxAllowed,
+          error: dateSlotCheck.reason || "Invalid appointment date or time slot.",
+          invalidSlot: true,
         },
-        { status: 409 }
+        { status: 400 }
       );
     }
 
-    // 2. Prevent duplicate calendar events if booking ID already registered with an active event
+    // 2. Prevent duplicate calendar events if booking ID already registered (check local + Google Calendar)
     const existing = getBookingById(id);
     if (existing && existing.calendarEventId) {
       return NextResponse.json({
@@ -78,6 +75,61 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    const existingCalendarEvent = await findExistingCalendarEventByBookingId(id);
+    if (existingCalendarEvent) {
+      const now = new Date().toISOString();
+      const restoredRecord: BookingRecord = existing || {
+        id,
+        patientName,
+        phone,
+        email: email || undefined,
+        itemName,
+        itemPrice: Number(itemPrice) || 0,
+        collectionType: mode,
+        pincode: pincode || "",
+        address: address || undefined,
+        preferredDate,
+        preferredTime: normalizedTime,
+        paymentMethod: paymentMethod || "pay_on_collection",
+        status: "confirmed",
+        specialInstructions: specialInstructions || undefined,
+        calendarEventId: existingCalendarEvent.eventId,
+        calendarHtmlLink: existingCalendarEvent.htmlLink,
+        createdAt: now,
+        updatedAt: now,
+      };
+      saveBooking(restoredRecord);
+      return NextResponse.json({
+        success: true,
+        booking: restoredRecord,
+        calendarCreated: true,
+        calendarEventId: existingCalendarEvent.eventId,
+        calendarHtmlLink: existingCalendarEvent.htmlLink || null,
+        message: "Booking already synchronized with Google Calendar.",
+      });
+    }
+
+    // 3. Capacity Validation (persistent across Google Calendar + local cache)
+    const capacityCheck = await validateSlotCapacity(
+      preferredDate,
+      normalizedTime,
+      mode,
+      id
+    );
+
+    if (!capacityCheck.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Selected slot (${normalizedTime}) on ${preferredDate} is fully booked (${capacityCheck.currentCount}/${capacityCheck.maxAllowed}). Please select another slot.`,
+          capacityExceeded: true,
+          currentCount: capacityCheck.currentCount,
+          maxAllowed: capacityCheck.maxAllowed,
+        },
+        { status: 409 }
+      );
+    }
+
     const now = new Date().toISOString();
     const bookingRecord: BookingRecord = {
       id,
@@ -86,11 +138,11 @@ export async function POST(req: NextRequest) {
       email: email || undefined,
       itemName,
       itemPrice: Number(itemPrice) || 0,
-      collectionType: collectionType || "home",
+      collectionType: mode,
       pincode: pincode || "",
       address: address || undefined,
       preferredDate,
-      preferredTime,
+      preferredTime: normalizedTime,
       paymentMethod: paymentMethod || "pay_on_collection",
       status: "confirmed",
       specialInstructions: specialInstructions || undefined,
@@ -101,7 +153,7 @@ export async function POST(req: NextRequest) {
     // Save record to backend store
     saveBooking(bookingRecord);
 
-    // 3. Attempt Google Calendar Event Creation
+    // 4. Attempt Google Calendar Event Creation
     let calendarResult: CalendarEventResult = { success: false };
     try {
       calendarResult = await createCalendarEvent(bookingRecord);
@@ -116,14 +168,16 @@ export async function POST(req: NextRequest) {
       console.error("[Booking API] Calendar creation exception:", msg);
     }
 
-    // Explicitly report status: calendarCreated is TRUE ONLY if event creation actually succeeded
+    const calendarCreated = Boolean(calendarResult.success && calendarResult.eventId);
+
+    // Explicitly report status: calendarCreated is TRUE ONLY if an event ID was actually returned
     return NextResponse.json({
       success: true,
       booking: bookingRecord,
-      calendarCreated: Boolean(calendarResult.success && calendarResult.eventId),
-      calendarEventId: calendarResult.eventId || null,
-      calendarHtmlLink: calendarResult.htmlLink || null,
-      calendarError: calendarResult.success ? null : (calendarResult.error || "Calendar sync failed"),
+      calendarCreated,
+      calendarEventId: calendarCreated ? calendarResult.eventId : null,
+      calendarHtmlLink: calendarCreated ? calendarResult.htmlLink || null : null,
+      calendarError: calendarCreated ? null : (calendarResult.error || "Google Calendar synchronization failed."),
       calendarIdUsed: calendarResult.calendarIdUsed || null,
     });
   } catch (err: unknown) {
@@ -159,10 +213,10 @@ export async function PUT(req: NextRequest) {
 
     // Capacity validation if date/time/collectionType changed
     const targetDate = updates.preferredDate || existing.preferredDate;
-    const targetTime = updates.preferredTime || existing.preferredTime;
+    const targetTime = normalizeSlotLabel(updates.preferredTime || existing.preferredTime);
     const targetMode = updates.collectionType || existing.collectionType;
 
-    const capacityCheck = validateSlotCapacity(targetDate, targetTime, targetMode, id);
+    const capacityCheck = await validateSlotCapacity(targetDate, targetTime, targetMode, id);
     if (!capacityCheck.allowed) {
       return NextResponse.json(
         {
