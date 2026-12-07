@@ -4,7 +4,23 @@ import { parseSlotToIso, normalizeSlotLabel } from "@/lib/bookingSlots";
 
 export { parseSlotToIso };
 
-const TIMEZONE = process.env.TZ || "Asia/Kolkata";
+const CALENDAR_TIMEZONE = "Asia/Kolkata";
+
+/**
+ * Validates that dateTime strings are valid ISO 8601 timestamps and end > start.
+ */
+function validateEventTimestamps(startIso: string, endIso: string): { valid: boolean; error?: string } {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+05:30$/.test(startIso) ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+05:30$/.test(endIso)) {
+    return { valid: false, error: `Invalid ISO 8601 +05:30 timestamp format: ${startIso} - ${endIso}` };
+  }
+  const startMs = Date.parse(startIso);
+  const endMs = Date.parse(endIso);
+  if (isNaN(startMs) || isNaN(endMs) || endMs <= startMs) {
+    return { valid: false, error: `Invalid start/end time range: ${startIso} to ${endIso}` };
+  }
+  return { valid: true };
+}
 
 /**
  * Returns the effective Google Calendar ID.
@@ -123,11 +139,11 @@ export function buildCalendarEventPayload(booking: BookingRecord): calendar_v3.S
     location,
     start: {
       dateTime: startIso,
-      timeZone: TIMEZONE,
+      timeZone: CALENDAR_TIMEZONE,
     },
     end: {
       dateTime: endIso,
-      timeZone: TIMEZONE,
+      timeZone: CALENDAR_TIMEZONE,
     },
     extendedProperties: {
       private: {
@@ -295,6 +311,13 @@ export async function createCalendarEvent(
   }
 
   const eventPayload = buildCalendarEventPayload(booking);
+  const startIso = eventPayload.start?.dateTime || "";
+  const endIso = eventPayload.end?.dateTime || "";
+  const tsCheck = validateEventTimestamps(startIso, endIso);
+  if (!tsCheck.valid) {
+    console.error("[Google Calendar] Timestamp validation failed:", tsCheck.error);
+    return { success: false, error: tsCheck.error };
+  }
 
   let lastError = "";
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -376,6 +399,13 @@ export async function updateCalendarEvent(
   }
 
   const eventPayload = buildCalendarEventPayload(booking);
+  const startIso = eventPayload.start?.dateTime || "";
+  const endIso = eventPayload.end?.dateTime || "";
+  const tsCheck = validateEventTimestamps(startIso, endIso);
+  if (!tsCheck.valid) {
+    console.error("[Google Calendar] Timestamp validation failed:", tsCheck.error);
+    return { success: false, error: tsCheck.error };
+  }
 
   try {
     await calendar.events.update({
