@@ -34,7 +34,7 @@ function CardImageSlider({ images, title }: { images: string[]; title: string })
 
   useEffect(() => {
     if (isPaused || images.length <= 1) return;
-    const timer = setInterval(nextSlide, 3500);
+    const timer = setInterval(nextSlide, 3000);
     return () => clearInterval(timer);
   }, [isPaused, nextSlide, images.length]);
 

@@ -117,7 +117,6 @@ export const Footer = () => {
               <li><Link href="/gallery" className="hover:text-teal-400 transition-colors">Lab Photo Gallery</Link></li>
               <li><Link href="/terms-and-conditions" className="hover:text-teal-400 transition-colors">Terms &amp; Conditions</Link></li>
               <li><Link href="/privacy-policy" className="hover:text-teal-400 transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/refund-cancellation-policy" className="hover:text-teal-400 transition-colors">Refund &amp; Cancellation</Link></li>
               <li><Link href="/cookie-policy" className="hover:text-teal-400 transition-colors">Cookie Policy</Link></li>
               <li><Link href="/disclaimer" className="hover:text-teal-400 transition-colors">Medical Disclaimer</Link></li>
             </ul>
@@ -151,8 +150,8 @@ export const Footer = () => {
               <div className="flex items-start gap-2.5">
                 <Clock className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-slate-300">Mon - Sun: 6:30 AM - 8:30 PM</p>
-                  <p className="text-[11px] text-teal-400/80">Home Sample Collection Daily</p>
+                  <p className="font-semibold text-slate-300">Clinic Hours: 8:00 AM – 11:00 PM (Daily)</p>
+                  <p className="text-[11px] text-teal-400/80">Home Collection: 8:00 AM – 1:00 PM</p>
                 </div>
               </div>
             </div>

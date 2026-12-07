@@ -686,27 +686,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* BROADER REFERRAL NETWORK LOGOS */}
-          <div className="space-y-4 pt-4 border-t border-slate-200/80">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 text-center">
-              Hospital & Clinical Network Affiliations
-            </h4>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-              {PARTNERS_LIST.map((partner) => (
-                <div
-                  key={partner.id}
-                  className="p-4 rounded-2xl bg-white border border-slate-200 text-center flex flex-col items-center justify-center space-y-2 shadow-xs hover:shadow-md transition"
-                >
-                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${partner.bgGradient} text-white font-black text-xs flex items-center justify-center shadow-xs`}>
-                    {partner.logoText}
-                  </div>
-                  <h5 className="text-xs font-bold text-slate-800 line-clamp-1">{partner.name}</h5>
-                  <span className="text-[10px] text-slate-400 font-medium">{partner.type}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
         </div>
       </section>
 

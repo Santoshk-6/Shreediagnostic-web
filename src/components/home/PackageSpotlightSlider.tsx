@@ -32,12 +32,12 @@ export const PackageSpotlightSlider: React.FC<PackageSpotlightSliderProps> = ({
     setCurrentIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
-  // Fully automatic: Automatically switch packages every 4.5 seconds, pausing on hover
+  // Fully automatic: Automatically switch packages every 3 seconds, pausing on hover
   useEffect(() => {
     if (isPaused || total <= 1) return;
     const timer = setInterval(() => {
       nextSlide();
-    }, 4500);
+    }, 3000);
     return () => clearInterval(timer);
   }, [isPaused, nextSlide, total]);
 

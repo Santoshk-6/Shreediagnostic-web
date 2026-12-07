@@ -32,8 +32,8 @@ const TOTAL_POSTERS = POPUP_ELIGIBLE_PROMOS.length;
 
 // Exact required timings
 const INITIAL_DELAY_MS = 3500;    // 3.5 seconds initial delay after page load
-const REAPPEAR_INTERVAL_MS = 45000; // Popup reappears every 45 seconds
-const SLIDE_INTERVAL_MS = 25000;   // Slider automatically moves to next slide every 25 seconds
+const REAPPEAR_INTERVAL_MS = 45000; // Wait 45 seconds after closing before showing again
+const SLIDE_INTERVAL_MS = 2000;   // Popup slider advances every 2 seconds
 
 function getNextIndex(currentIdx: number): number {
   if (TOTAL_POSTERS <= 1) return 0;
@@ -48,6 +48,7 @@ function getPrevIndex(currentIdx: number): number {
 export const PromoPopup = () => {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
+  const [hasBeenClosed, setHasBeenClosed] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(() =>
     TOTAL_POSTERS > 0 ? Math.floor(Math.random() * TOTAL_POSTERS) : 0
   );
@@ -55,6 +56,7 @@ export const PromoPopup = () => {
   // Close the popup when user clicks X or backdrop
   const close = useCallback(() => {
     setVisible(false);
+    setHasBeenClosed(true);
   }, []);
 
   // Keyboard navigation: Escape key to close
@@ -77,9 +79,9 @@ export const PromoPopup = () => {
     return () => window.removeEventListener("open-promo-popup", handleManualOpen);
   }, []);
 
-  // Initial delay (3.5s) to display popup on page load
+  // Initial delay (3.5s) to display popup once on page load
   useEffect(() => {
-    if (pathname.startsWith("/services")) return;
+    if (pathname.startsWith("/services") || hasBeenClosed) return;
 
     const initialTimer = setTimeout(() => {
       setCurrentIndex((prev) => getNextIndex(prev));
@@ -87,14 +89,13 @@ export const PromoPopup = () => {
     }, INITIAL_DELAY_MS);
 
     return () => clearTimeout(initialTimer);
-  }, [pathname]);
+  }, [pathname, hasBeenClosed]);
 
-  // Reappear every 45 seconds while visitor remains on the website
+  // After popup closes, wait 45 seconds before showing it again
   useEffect(() => {
-    if (pathname.startsWith("/services")) return;
+    if (pathname.startsWith("/services") || visible || !hasBeenClosed) return;
 
-    const reappearTimer = setInterval(() => {
-      // Do not interrupt if user is actively filling an input
+    const reopenTimer = setTimeout(() => {
       const activeElem = document.activeElement;
       const isTyping =
         activeElem &&
@@ -103,17 +104,19 @@ export const PromoPopup = () => {
           activeElem.tagName === "SELECT" ||
           activeElem.getAttribute("contenteditable") === "true");
 
-      if (isTyping) return;
-
-      // Reopen with the next promotional slide
-      setCurrentIndex((prev) => getNextIndex(prev));
-      setVisible(true);
+      if (!isTyping) {
+        setCurrentIndex((prev) => getNextIndex(prev));
+        setVisible(true);
+      } else {
+        // Retry cleanly if user was typing
+        setHasBeenClosed(true);
+      }
     }, REAPPEAR_INTERVAL_MS);
 
-    return () => clearInterval(reappearTimer);
-  }, [pathname]);
+    return () => clearTimeout(reopenTimer);
+  }, [pathname, visible, hasBeenClosed]);
 
-  // While popup is open: automatically advance slide every 25 seconds
+  // While popup is open: automatically advance slide every 2 seconds
   useEffect(() => {
     if (!visible || TOTAL_POSTERS <= 1) return;
 

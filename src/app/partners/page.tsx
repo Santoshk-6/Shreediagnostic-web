@@ -114,10 +114,10 @@ function PartnerExhibitsSlider({
     setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
   }, [maxIndex]);
 
-  // Autoplay rotation every 4.5 seconds
+  // Autoplay rotation every 3 seconds
   useEffect(() => {
     if (total <= cardsPerView || isHovered) return;
-    timerRef.current = setTimeout(nextSlide, 4500);
+    timerRef.current = setTimeout(nextSlide, 3000);
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };

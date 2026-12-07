@@ -32,7 +32,7 @@ export const PHYSICAL_BRANCHES: BranchLocation[] = [
     pincode: "412205",
     city: "Pune District",
     phone: "+91 9028284747",
-    timing: "Monday – Sunday: 6:30 AM – 8:30 PM (365 Days)",
+    timing: "Clinic Open Daily: 8:00 AM – 11:00 PM",
     isMainBranch: true
   },
   {
@@ -44,7 +44,7 @@ export const PHYSICAL_BRANCHES: BranchLocation[] = [
     pincode: "412205",
     city: "Pune District",
     phone: "+91 9028284747",
-    timing: "24/7 Emergency & Daily OPD: 7:00 AM – 9:00 PM",
+    timing: "Clinic Open Daily: 8:00 AM – 11:00 PM",
     isMainBranch: false
   },
   {
@@ -56,7 +56,7 @@ export const PHYSICAL_BRANCHES: BranchLocation[] = [
     pincode: "411046",
     city: "Pune City",
     phone: "+91 9028284747",
-    timing: "Monday – Sunday: 7:00 AM – 8:30 PM",
+    timing: "Clinic Open Daily: 8:00 AM – 11:00 PM",
     isMainBranch: false
   },
   {
@@ -68,7 +68,7 @@ export const PHYSICAL_BRANCHES: BranchLocation[] = [
     pincode: "411048",
     city: "Pune City",
     phone: "+91 9028284747",
-    timing: "Monday – Sunday: 7:00 AM – 8:00 PM",
+    timing: "Clinic Open Daily: 8:00 AM – 11:00 PM",
     isMainBranch: false
   }
 ];

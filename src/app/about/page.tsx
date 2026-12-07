@@ -26,27 +26,29 @@ export default function AboutPage() {
   const [activeGalleryTab, setActiveGalleryTab] = useState<"all" | "lab" | "reception" | "equipment">("all");
 
   const teamMembers = [
-    // comments 
     {
-      name: "Dr. Ananya Sharma",
-      role: "Chief Pathologist & Medical Director",
-      qualifications: "MD (Pathology), AIIMS • 18+ Years Exp.",
-      specialty: "Hematopathology & Histopathology",
-      bio: "Leading diagnostic quality controls and clinical laboratory operations with over 18 years of specialized hospital experience."
+      name: "Dr. Hegawane Akshay Sudhir",
+      role: "Consultant Pathologist",
+      qualifications: "Registration No.: 2020/09/5596",
+      labName: "CLINOVA LAB",
+      isPending: false,
+      bio: "Verified Consultant Pathologist overseeing clinical pathology evaluations, hematology quality standards, and accurate diagnostic reporting."
     },
     {
-      name: "Dr. Rajesh Varma",
-      role: "Head of Biochemistry & Endocrinology",
-      qualifications: "Ph.D. Clinical Biochemistry • 14+ Years Exp.",
-      specialty: "Hormone Immunoassay & Metabolic Testing",
-      bio: "Pioneer in automated immunoassay quality validation and microalbumin biomarker standardization."
+      name: "Dr. Jitendra Suru",
+      role: "MD Pathology",
+      qualifications: "MMC Reg. No.: 2002/02/558",
+      labName: "ANAND RISHIJI LAB (PUNE)",
+      isPending: false,
+      bio: "Senior MD Pathologist providing specialized diagnostic oversight, clinical validation, and laboratory quality governance."
     },
     {
-      name: "Sunita Deshmukh",
-      role: "Lead Quality Assurance & NABL Auditor",
-      qualifications: "M.Sc. Microbiology, Certified Auditor",
-      specialty: "Biosafety Protocols & NABL Compliance",
-      bio: "Ensures 100% adherence to NABL 15189 guidelines and daily inter-laboratory proficiency testing."
+      name: "Consulting Pathologist (Pending Details)",
+      role: "Details To Be Confirmed",
+      qualifications: "Qualification & Reg. No.: Pending Client Input",
+      labName: "Associated Laboratory: Pending",
+      isPending: true,
+      bio: "Third doctor profile slot reserved. Name, qualification, medical registration number, and associated laboratory details will be published upon client confirmation."
     }
   ];
 
@@ -228,16 +230,40 @@ export default function AboutPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {teamMembers.map((m, idx) => (
-            <div key={idx} className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-3">
-              <div className="w-14 h-14 rounded-2xl bg-teal-700 text-white font-bold text-xl flex items-center justify-center">
-                {m.name.split(" ")[1]?.[0] || "D"}
+            <div
+              key={idx}
+              className={`rounded-3xl p-6 border shadow-sm space-y-4 flex flex-col justify-between ${
+                m.isPending
+                  ? "bg-slate-50 border-dashed border-slate-300"
+                  : "bg-white border-slate-200 hover:shadow-md transition-shadow"
+              }`}
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div
+                    className={`w-14 h-14 rounded-2xl font-bold text-xl flex items-center justify-center shrink-0 ${
+                      m.isPending ? "bg-slate-200 text-slate-500" : "bg-teal-700 text-white"
+                    }`}
+                  >
+                    {m.isPending ? "?" : m.name.replace(/^Dr\.\s*/i, "")[0] || "D"}
+                  </div>
+                  <span
+                    className={`text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full ${
+                      m.isPending
+                        ? "bg-amber-100 text-amber-800"
+                        : "bg-teal-50 text-teal-800 border border-teal-200/70"
+                    }`}
+                  >
+                    {m.labName}
+                  </span>
+                </div>
+                <div>
+                  <h3 className="text-lg font-black text-slate-900">{m.name}</h3>
+                  <span className="text-xs font-bold text-teal-700 block mt-0.5">{m.role}</span>
+                  <span className="text-[11px] font-mono text-slate-600 block mt-1">{m.qualifications}</span>
+                </div>
               </div>
-              <div>
-                <h3 className="text-lg font-bold text-slate-900">{m.name}</h3>
-                <span className="text-xs font-bold text-teal-700 block">{m.role}</span>
-                <span className="text-[11px] text-slate-400 block">{m.qualifications}</span>
-              </div>
-              <p className="text-xs text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
+              <p className="text-xs text-slate-500 leading-relaxed pt-3 border-t border-slate-100">
                 {m.bio}
               </p>
             </div>

@@ -47,12 +47,12 @@ export const FullBodyPackagesCarousel: React.FC<FullBodyPackagesCarouselProps> =
     setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
   }, [maxIndex]);
 
-  // Autoplay every 4.5 seconds, pauses on hover
+  // Autoplay every 3 seconds, pauses on hover
   useEffect(() => {
     if (isPaused || maxIndex === 0) return;
     const interval = setInterval(() => {
       handleNext();
-    }, 4500);
+    }, 3000);
     return () => clearInterval(interval);
   }, [isPaused, handleNext, maxIndex]);
 

@@ -21,6 +21,7 @@ import { BookingModal } from "@/components/booking/BookingModal";
 import { Loader2, AlertCircle } from "lucide-react";
 import { submitToWeb3Forms } from "@/lib/web3forms";
 import { PHYSICAL_BRANCHES } from "@/data/locations";
+import { validatePhoneNumber, validateEmailAddress } from "@/lib/formValidation";
 
 export default function ContactPage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -39,6 +40,26 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
+
+    if (!formData.name.trim()) {
+      setSubmitError("Please enter your full name.");
+      return;
+    }
+    const phoneCheck = validatePhoneNumber(formData.phone);
+    if (!phoneCheck.valid) {
+      setSubmitError(phoneCheck.error || "Please enter a valid 10-digit mobile number.");
+      return;
+    }
+    const emailCheck = validateEmailAddress(formData.email, false);
+    if (!emailCheck.valid) {
+      setSubmitError(emailCheck.error || "Please enter a valid email address.");
+      return;
+    }
+    if (!formData.message.trim()) {
+      setSubmitError("Please enter your message.");
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitError("");
 

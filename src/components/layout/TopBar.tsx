@@ -18,7 +18,7 @@ export const TopBar = () => {
           <span className="hidden sm:inline text-slate-700">|</span>
           <div className="hidden sm:flex items-center gap-1.5 text-slate-400">
             <Clock className="w-3.5 h-3.5 text-teal-400" />
-            <span>Home Collection: 8:00 AM – 1:00 PM (Mon–Sun)</span>
+            <span>Clinic: 8:00 AM – 11:00 PM • Home Collection: 8:00 AM – 1:00 PM</span>
           </div>
         </div>
 

@@ -52,10 +52,10 @@ export const PatientReviewsSection: React.FC = () => {
     setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
   }, [maxIndex]);
 
-  // Autoplay every 5 seconds, pauses on hover
+  // Autoplay every 3 seconds, pauses on hover
   useEffect(() => {
     if (isPaused || viewAllModalOpen) return;
-    timerRef.current = setInterval(nextSlide, 5000);
+    timerRef.current = setInterval(nextSlide, 3000);
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };

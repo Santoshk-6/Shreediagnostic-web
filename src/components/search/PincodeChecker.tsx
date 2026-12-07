@@ -17,6 +17,7 @@ import { COVERED_PINCODES, ServiceArea } from "@/data/locations";
 
 export const PincodeChecker = () => {
   const [pincodeInput, setPincodeInput] = useState("");
+  const [pincodeError, setPincodeError] = useState("");
   const [result, setResult] = useState<ServiceArea | null | "not_found">(null);
   const [showAllAreas, setShowAllAreas] = useState(false);
 
@@ -25,7 +26,12 @@ export const PincodeChecker = () => {
   const handleCheck = (e?: React.FormEvent, code?: string) => {
     if (e) e.preventDefault();
     const cleanPin = (code || pincodeInput).trim();
-    if (!cleanPin) return;
+    if (!/^\d{6}$/.test(cleanPin)) {
+      setPincodeError("Please enter a valid 6-digit numeric pincode (e.g. 412205).");
+      setResult(null);
+      return;
+    }
+    setPincodeError("");
 
     if (code) {
       setPincodeInput(code);
@@ -34,21 +40,7 @@ export const PincodeChecker = () => {
     if (COVERED_PINCODES[cleanPin]) {
       setResult(COVERED_PINCODES[cleanPin]);
     } else {
-      // If code starts with standard metro prefixes and is 6 digits
-      if (
-        ["11", "12", "20", "40", "41", "56"].some((prefix) => cleanPin.startsWith(prefix)) &&
-        cleanPin.length === 6
-      ) {
-        setResult({
-          pincode: cleanPin,
-          locality: "Suburban Metropolitan Zone",
-          city: "Metro Region",
-          isAvailable: true,
-          estimatedTime: "Pickup within 45-60 mins"
-        });
-      } else {
-        setResult("not_found");
-      }
+      setResult("not_found");
     }
   };
 
@@ -78,11 +70,13 @@ export const PincodeChecker = () => {
             <MapPin className="w-5 h-5 text-slate-400 absolute left-4 top-3.5" />
             <input
               type="text"
+              inputMode="numeric"
               maxLength={6}
-              placeholder="Enter Pincode e.g. 110001"
+              placeholder="Enter Pincode e.g. 412205"
               value={pincodeInput}
               onChange={(e) => {
-                setPincodeInput(e.target.value);
+                setPincodeInput(e.target.value.replace(/\D/g, "").slice(0, 6));
+                setPincodeError("");
                 setResult(null);
               }}
               className="w-full pl-12 pr-4 py-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder-slate-400 text-sm outline-none focus:ring-2 focus:ring-teal-400"
@@ -96,6 +90,10 @@ export const PincodeChecker = () => {
             <ArrowRight className="w-4 h-4" />
           </button>
         </form>
+
+        {pincodeError && (
+          <p className="mt-3 text-xs text-rose-300 font-semibold">{pincodeError}</p>
+        )}
 
         {/* Result Message: COVERED + PROMOTION (Requirement 7) */}
         {result && typeof result === "object" && (

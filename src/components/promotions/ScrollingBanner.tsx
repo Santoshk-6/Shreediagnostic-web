@@ -32,7 +32,7 @@ const H_POSTERS: PromoItem[] = (() => {
   });
 })();
 
-const SLIDE_DURATION = 4000; // 4 seconds between auto-advances
+const SLIDE_DURATION = 3000; // 3 seconds between auto-advances
 const FADE_MS        = 400;  // opacity transition duration
 
 function openBooking(title: string) {

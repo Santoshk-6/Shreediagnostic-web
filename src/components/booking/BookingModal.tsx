@@ -33,6 +33,11 @@ import {
   validateBookingDateAndSlot,
   isSlotExpiredForDate,
 } from "@/lib/bookingSlots";
+import {
+  validatePhoneNumber,
+  validateEmailAddress,
+  validatePincode,
+} from "@/lib/formValidation";
 
 interface BookingModalProps {
   isOpen?: boolean;
@@ -154,6 +159,31 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   // STEP 1 -> STEP 2
   const handleStep1Submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!patientName.trim()) {
+      setSlotError("Please enter the patient's full name.");
+      return;
+    }
+    const phoneCheck = validatePhoneNumber(phone);
+    if (!phoneCheck.valid) {
+      setSlotError(phoneCheck.error || "Please enter a valid 10-digit mobile number.");
+      return;
+    }
+    const emailCheck = validateEmailAddress(email, false);
+    if (!emailCheck.valid) {
+      setSlotError(emailCheck.error || "Please enter a valid email address.");
+      return;
+    }
+    if (collectionType === "home") {
+      const pinCheck = validatePincode(pincode);
+      if (!pinCheck.valid) {
+        setSlotError(pinCheck.error || "Please enter a valid 6-digit area pincode.");
+        return;
+      }
+      if (!address.trim()) {
+        setSlotError("Please enter the complete residential address for doorstep pickup.");
+        return;
+      }
+    }
     const check = validateBookingDateAndSlot(preferredDate, preferredTime);
     if (!check.valid) {
       setSlotError(check.reason || "Please select a valid date and time slot.");
@@ -499,10 +529,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <input
                       type="tel"
                       required
-                      pattern="[0-9]{10}"
-                      placeholder="10-digit mobile number"
+                      placeholder="10-digit mobile (e.g. 9028284747)"
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        setSlotError("");
+                      }}
                       className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm outline-none focus:border-teal-600"
                     />
                   </div>
@@ -528,16 +560,21 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 block mb-1">
-                    Area Pincode *
+                    {collectionType === "home" ? "Area Pincode *" : "Area Pincode (Optional)"}
                   </label>
                   <div className="relative">
                     <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                     <input
                       type="text"
-                      required
-                      placeholder="6-digit area pincode"
+                      inputMode="numeric"
+                      maxLength={6}
+                      required={collectionType === "home"}
+                      placeholder="6-digit pincode (e.g. 412205)"
                       value={pincode}
-                      onChange={(e) => setPincode(e.target.value)}
+                      onChange={(e) => {
+                        setPincode(e.target.value.replace(/\D/g, "").slice(0, 6));
+                        setSlotError("");
+                      }}
                       className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm outline-none focus:border-teal-600"
                     />
                   </div>

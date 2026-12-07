@@ -22,6 +22,7 @@ import {
 import { PARTNER_BENEFITS, PARTNERS_LIST } from "@/data/partners";
 import { Loader2, AlertCircle } from "lucide-react";
 import { submitToWeb3Forms } from "@/lib/web3forms";
+import { validatePhoneNumber, validateEmailAddress } from "@/lib/formValidation";
 
 export default function PartnerWithUsPage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -40,6 +41,22 @@ export default function PartnerWithUsPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
+
+    if (!formData.orgName.trim() || !formData.contactPerson.trim()) {
+      setSubmitError("Please enter both organization name and contact person name.");
+      return;
+    }
+    const phoneCheck = validatePhoneNumber(formData.phone);
+    if (!phoneCheck.valid) {
+      setSubmitError(phoneCheck.error || "Please enter a valid 10-digit phone number.");
+      return;
+    }
+    const emailCheck = validateEmailAddress(formData.email, true);
+    if (!emailCheck.valid) {
+      setSubmitError(emailCheck.error || "Please enter a valid official email address.");
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitError("");
 
