@@ -312,13 +312,13 @@ export default function HomePage() {
                   <span>Book Home Collection</span>
                 </Link>
 
-                <a
-                  href="https://shreediagnostic-web.vercel.app/home-sample-collection#pincode"
+                <Link
+                  href="/home-sample-collection#pincode"
                   className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/40 text-teal-200 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2"
                 >
                   <MapPin className="w-4 h-4 text-teal-300" />
                   <span>Check Pincode Coverage</span>
-                </a>
+                </Link>
               </div>
 
               {/* Call & WhatsApp Quick Trigger Bar */}
@@ -707,28 +707,29 @@ export default function HomePage() {
 
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href="/contact"
+                href="/locations"
                 className="px-6 py-3.5 rounded-2xl border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-xs transition whitespace-nowrap"
               >
-                View Branch Directions
+                Explore All 4 Branches
               </Link>
-              <a
-                href="https://shreediagnostic-web.vercel.app/home-sample-collection#pincode"
+              <Link
+                href="/home-sample-collection#pincode"
                 className="px-7 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-lg transition whitespace-nowrap"
               >
                 Check Pincode Coverage
-              </a>
+              </Link>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {PHYSICAL_BRANCHES.map((branch) => (
-              <div
+              <Link
                 key={branch.id}
-                className={`p-5 rounded-2xl border flex flex-col justify-between space-y-3 ${
+                href={`/locations/${branch.slug}`}
+                className={`p-5 rounded-2xl border flex flex-col justify-between space-y-3 transition hover:shadow-md ${
                   branch.isMainBranch
                     ? "bg-teal-950 text-white border-teal-800"
-                    : "bg-slate-50 text-slate-900 border-slate-200/80"
+                    : "bg-slate-50 text-slate-900 border-slate-200/80 hover:border-teal-500"
                 }`}
               >
                 <div className="space-y-1.5">
@@ -748,11 +749,53 @@ export default function HomePage() {
                     {branch.address}
                   </p>
                 </div>
-                <div className={`text-[10px] font-mono pt-2 border-t ${branch.isMainBranch ? "border-teal-800 text-teal-300" : "border-slate-200 text-slate-500"}`}>
-                  Pincode: {branch.pincode}
+                <div className={`text-[10px] font-mono pt-2 border-t flex items-center justify-between ${branch.isMainBranch ? "border-teal-800 text-teal-300" : "border-slate-200 text-slate-500"}`}>
+                  <span>Pincode: {branch.pincode}</span>
+                  <span className="font-sans font-bold">Details →</span>
                 </div>
-              </div>
+              </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* AEO PATIENT QUESTIONS & ANSWERS */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="bg-slate-50 rounded-3xl p-8 sm:p-10 border border-slate-200 space-y-6">
+          <div className="max-w-2xl space-y-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-white px-3 py-1 rounded-full border border-slate-200">
+              Patient Information &amp; Quick Answers
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
+              Common Questions About Blood Tests &amp; Home Collection in Pune
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 space-y-1.5">
+              <h3 className="text-sm font-bold text-slate-900">Where can I get a blood test in Pune?</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Visit any of our 4 physical branches in <Link href="/locations/main-branch-khed-shivapur" className="text-teal-700 font-semibold hover:underline">Khed Shivapur</Link>, <Link href="/locations/rajgad-hospital-khedshivapur" className="text-teal-700 font-semibold hover:underline">Rajgad Hospital</Link>, <Link href="/locations/anand-siddhi-laboratory-katraj" className="text-teal-700 font-semibold hover:underline">Katraj</Link>, or <Link href="/locations/shriram-shopping-complex-kondhwa" className="text-teal-700 font-semibold hover:underline">Kondhwa</Link>, or book morning home sample collection.
+              </p>
+            </div>
+            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 space-y-1.5">
+              <h3 className="text-sm font-bold text-slate-900">What are the laboratory opening hours?</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                All four physical clinic branches are open daily from <strong>8:00 AM to 11:00 PM</strong>. Doorstep home sample collection operates in 30-minute slots from <strong>8:00 AM to 1:00 PM</strong>.
+              </p>
+            </div>
+            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 space-y-1.5">
+              <h3 className="text-sm font-bold text-slate-900">How do I book a blood test or full body checkup?</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Use our online <Link href="/home-sample-collection" className="text-teal-700 font-semibold hover:underline">Home Sample Collection</Link> form, browse <Link href="/health-packages" className="text-teal-700 font-semibold hover:underline">Full Body Health Packages</Link>, or call <strong>+91 9028284747</strong>.
+              </p>
+            </div>
+            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 space-y-1.5">
+              <h3 className="text-sm font-bold text-slate-900">Do I need to fast before a blood test?</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Fasting (8–12 hours, plain water allowed) is required for Fasting Blood Sugar and Lipid Profile, while CBC and TSH generally do not require fasting. Read our <Link href="/resources/do-i-need-to-fast-before-a-blood-test" className="text-teal-700 font-semibold hover:underline">Fasting Preparation Guide</Link>.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -785,13 +828,13 @@ export default function HomePage() {
               <HomeIcon className="w-4 h-4 text-teal-300" />
               <span>Book Home Collection</span>
             </Link>
-            <a
-              href="https://shreediagnostic-web.vercel.app/home-sample-collection#pincode"
+            <Link
+              href="/home-sample-collection#pincode"
               className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-teal-950/80 hover:bg-teal-900 border border-teal-500/40 text-teal-200 font-bold text-sm transition flex items-center justify-center gap-2"
             >
               <MapPin className="w-4 h-4 text-teal-300" />
               <span>Check Pincode Coverage</span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>

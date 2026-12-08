@@ -6,6 +6,8 @@ export interface Article {
   summary: string;
   readTime: string;
   date: string;
+  publishedIso?: string;
+  updatedIso?: string;
   author: string;
   content: string[];
   keyTakeaways: string[];
@@ -20,7 +22,9 @@ export const ARTICLES: Article[] = [
     summary: "Understand why fasting is mandatory for tests like Lipid Profile and Glucose, and how drinking plain water affects your results.",
     readTime: "4 min read",
     date: "September 18, 2026",
-    author: "Dr. Ananya Sharma, Senior Pathologist",
+    publishedIso: "2026-09-18",
+    updatedIso: "2026-12-08",
+    author: "Dr. Hegawane Akshay Sudhir, Consultant Pathologist (Reg. No. 2020/09/5596)",
     keyTakeaways: [
       "Fasting is typically 8-12 hours prior to sample collection.",
       "Plain water is permitted and actually recommended to make blood draw easier.",
@@ -42,7 +46,9 @@ export const ARTICLES: Article[] = [
     summary: "Learn how to read Hemoglobin, WBC, RBC, and Platelet parameters in your Complete Blood Count report.",
     readTime: "5 min read",
     date: "September 12, 2026",
-    author: "Dr. Rajesh Varma, Clinical Biochemist",
+    publishedIso: "2026-09-12",
+    updatedIso: "2026-12-08",
+    author: "Dr. Jitendra Suru, MD Pathology (MMC Reg. No. 2002/02/558)",
     keyTakeaways: [
       "Hemoglobin & RBC measure oxygen-carrying capacity; low values indicate anemia.",
       "White Blood Cells (WBC) fight viral and bacterial infections; elevated levels signal inflammation.",
@@ -64,7 +70,9 @@ export const ARTICLES: Article[] = [
     summary: "Unexplained weight gain, chronic fatigue, cold sensitivity, or hair thinning? Check if your thyroid requires testing.",
     readTime: "4 min read",
     date: "August 28, 2026",
-    author: "Dr. Meera Nambiar, Endocrinologist Specialist",
+    publishedIso: "2026-08-28",
+    updatedIso: "2026-12-08",
+    author: "Dr. Hegawane Akshay Sudhir, Consultant Pathologist (Reg. No. 2020/09/5596)",
     keyTakeaways: [
       "Hypothyroidism causes sluggish metabolism, weight gain, fatigue, and dry skin.",
       "Hyperthyroidism leads to rapid heart rate, anxiety, unexplained weight loss, and heat intolerance.",
@@ -86,7 +94,9 @@ export const ARTICLES: Article[] = [
     summary: "Discover how annual preventative health screening catches silent conditions like high cholesterol and fatty liver early.",
     readTime: "6 min read",
     date: "August 15, 2026",
-    author: "Dr. Ananya Sharma, Senior Pathologist",
+    publishedIso: "2026-08-15",
+    updatedIso: "2026-12-08",
+    author: "Dr. Jitendra Suru, MD Pathology (MMC Reg. No. 2002/02/558)",
     keyTakeaways: [
       "Preventive screening identifies disease markers long before physical symptoms appear.",
       "Key organs evaluated: Heart, Liver, Kidneys, Thyroid, Blood, and Glucose metabolism.",

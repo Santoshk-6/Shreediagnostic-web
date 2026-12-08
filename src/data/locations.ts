@@ -8,6 +8,7 @@ export interface ServiceArea {
 
 export interface BranchLocation {
   id: string;
+  slug: string;
   name: string;
   branchType: string;
   address: string;
@@ -17,6 +18,11 @@ export interface BranchLocation {
   phone: string;
   timing: string;
   isMainBranch?: boolean;
+  seoTitle: string;
+  seoDescription: string;
+  areaServed: string;
+  servicesOffered: string[];
+  faqs: Array<{ question: string; answer: string }>;
 }
 
 /**
@@ -25,51 +31,152 @@ export interface BranchLocation {
 export const PHYSICAL_BRANCHES: BranchLocation[] = [
   {
     id: "branch-khed-shivapur-main",
+    slug: "main-branch-khed-shivapur",
     name: "Main Branch – Khed Shivapur",
     branchType: "Central Reference Laboratory & Main Center",
     address: "At Post Khed Shivapur, Tal. Haveli, Sulochana Nivas, Ground Floor, Shop No. 1",
     landmark: "Sulochana Nivas, Ground Floor, Shop No. 1",
     pincode: "412205",
-    city: "Pune District",
+    city: "Khed Shivapur, Pune",
     phone: "+91 9028284747",
     timing: "Clinic Open Daily: 8:00 AM – 11:00 PM",
-    isMainBranch: true
+    isMainBranch: true,
+    seoTitle: "Main Branch Khed Shivapur – Shree Diagnostic Center Pune (412205)",
+    seoDescription: "Visit Shree Diagnostic Center Main Branch in Khed Shivapur, Tal. Haveli, Pune (412205) for CBC, Thyroid, Diabetes, Lipid Profile, Full Body Checkups & home sample collection.",
+    areaServed: "Khed Shivapur, Haveli, Nasrapur, Shivapur-Kondhanpur Road",
+    servicesOffered: [
+      "Complete Blood Count (CBC) & Hematology",
+      "Thyroid Profile (T3, T4, TSH)",
+      "Diabetes Screening (HbA1c, Fasting & PP Glucose)",
+      "Lipid Profile, Liver (LFT) & Kidney (KFT) Panels",
+      "Full Body Preventive Health Checkup Packages",
+      "Urine, Stool & Infectious Disease Screening"
+    ],
+    faqs: [
+      {
+        question: "Where is the Main Branch of Shree Diagnostic Center located in Khed Shivapur?",
+        answer: "Our Main Branch is located at Post Khed Shivapur, Tal. Haveli, Sulochana Nivas, Ground Floor, Shop No. 1, Pune – 412205."
+      },
+      {
+        question: "What are the opening hours of the Khed Shivapur Main Branch?",
+        answer: "The clinic is open daily from 8:00 AM to 11:00 PM. Home sample collection pickups operate between 8:00 AM and 1:00 PM."
+      },
+      {
+        question: "Can I book home blood sample collection in Khed Shivapur (412205)?",
+        answer: "Yes. Pincode 412205 is a priority home collection zone with 30-minute morning pickup slots between 8:00 AM and 1:00 PM."
+      }
+    ]
   },
   {
     id: "branch-rajgad-hospital",
+    slug: "rajgad-hospital-khedshivapur",
     name: "Rajgad Hospital",
     branchType: "Hospital Pathology & Diagnostic Unit",
     address: "At Post Khedshivapur, Kondhanpur Phata",
     landmark: "Kondhanpur Phata",
     pincode: "412205",
-    city: "Pune District",
+    city: "Khedshivapur, Pune",
     phone: "+91 9028284747",
     timing: "Clinic Open Daily: 8:00 AM – 11:00 PM",
-    isMainBranch: false
+    isMainBranch: false,
+    seoTitle: "Rajgad Hospital Pathology Lab – Khedshivapur, Kondhanpur Phata (412205)",
+    seoDescription: "Diagnostic & pathology laboratory at Rajgad Hospital, At Post Khedshivapur, Kondhanpur Phata (412205). Open 8:00 AM – 11:00 PM for blood tests, emergency panels & checkups.",
+    areaServed: "Kondhanpur Phata, Khedshivapur, Sinhagad Foothills, Haveli",
+    servicesOffered: [
+      "Urgent Hospital & OPD Blood Testing",
+      "Complete Blood Count (CBC), Dengue & Fever Panels",
+      "Pre-Operative & Routine Biochemistry Profiles",
+      "Thyroid, Diabetes (HbA1c) & Cardiac Risk Panels",
+      "Liver Function (LFT) & Kidney Function (KFT) Tests"
+    ],
+    faqs: [
+      {
+        question: "Where is the Rajgad Hospital diagnostic branch located?",
+        answer: "It is situated at Post Khedshivapur, Kondhanpur Phata, Pune – 412205."
+      },
+      {
+        question: "Are walk-in blood tests available at Rajgad Hospital branch?",
+        answer: "Yes, walk-in sample collection is available daily from 8:00 AM to 11:00 PM, or you can pre-book a walk-in slot online."
+      },
+      {
+        question: "How can I contact the Rajgad Hospital pathology desk?",
+        answer: "Call +91 9028284747, message WhatsApp at +91 7391914555, or email rajgadhospitalkk@gmail.com."
+      }
+    ]
   },
   {
     id: "branch-katraj",
+    slug: "anand-siddhi-laboratory-katraj",
     name: "Katraj – Anand Siddhi Laboratory",
     branchType: "Clinical Pathology & Diagnostic Lab",
     address: "Near Sai Sneh Hospital, near Aadarsh Medical, Katraj",
     landmark: "Near Sai Sneh Hospital & Aadarsh Medical",
     pincode: "411046",
-    city: "Pune City",
+    city: "Katraj, Pune",
     phone: "+91 9028284747",
     timing: "Clinic Open Daily: 8:00 AM – 11:00 PM",
-    isMainBranch: false
+    isMainBranch: false,
+    seoTitle: "Anand Siddhi Laboratory Katraj – Pathology & Blood Tests Pune (411046)",
+    seoDescription: "Visit Katraj – Anand Siddhi Laboratory near Sai Sneh Hospital & Aadarsh Medical (411046) for accurate blood tests, thyroid panels, CBC, and doorstep home collection in Katraj, Pune.",
+    areaServed: "Katraj, Ambegaon, Bharati Vidyapeeth, Dhankawadi, Pune 411046",
+    servicesOffered: [
+      "Complete Blood Count (CBC) & Infection Screening",
+      "Thyroid Function Test (T3, T4, TSH)",
+      "Diabetes (HbA1c, FBS/PPBS) & Lipid Profile",
+      "Full Body Health Checkup Packages",
+      "Maternal, Hormonal & Vitamin Screening (Vit D, B12)"
+    ],
+    faqs: [
+      {
+        question: "Where is Anand Siddhi Laboratory in Katraj?",
+        answer: "Anand Siddhi Laboratory is located near Sai Sneh Hospital and near Aadarsh Medical in Katraj, Pune – 411046."
+      },
+      {
+        question: "Does the Katraj branch offer home blood sample collection?",
+        answer: "Yes, pincode 411046 (Katraj, Ambegaon, and nearby areas) is covered for doorstep sample collection between 8:00 AM and 1:00 PM."
+      },
+      {
+        question: "What are the Katraj laboratory hours?",
+        answer: "Walk-in visits are welcome daily from 8:00 AM to 11:00 PM."
+      }
+    ]
   },
   {
     id: "branch-kondhwa",
+    slug: "shriram-shopping-complex-kondhwa",
     name: "Shriram Shopping Complex – Kondhwa",
     branchType: "Diagnostic Care & Sample Collection Lounge",
     address: "Kondhwa (B), opposite Sirimiri Hotel, behind Panchatirm Society, Shop No. 01",
     landmark: "Opposite Sirimiri Hotel, Behind Panchatirm Society",
     pincode: "411048",
-    city: "Pune City",
+    city: "Kondhwa, Pune",
     phone: "+91 9028284747",
     timing: "Clinic Open Daily: 8:00 AM – 11:00 PM",
-    isMainBranch: false
+    isMainBranch: false,
+    seoTitle: "Kondhwa Diagnostic Branch – Shriram Shopping Complex Pune (411048)",
+    seoDescription: "Shree Diagnostic Center Kondhwa branch at Shriram Shopping Complex, Kondhwa (B), opposite Sirimiri Hotel (411048). Book blood tests, health packages & home collection in Kondhwa, Pune.",
+    areaServed: "Kondhwa (B), NIBM Road, Salunke Vihar, Undri, Wanowrie (411048)",
+    servicesOffered: [
+      "Morning Fasting Blood Collection & Walk-In Testing",
+      "Preventive Full Body Health Checkup Packages",
+      "Thyroid, Diabetes, Lipid & Liver Profiles",
+      "Vitamin D, Vitamin B12 & Iron Deficiency Testing",
+      "Digital WhatsApp & Email Report Delivery"
+    ],
+    faqs: [
+      {
+        question: "How do I find the Kondhwa branch of Shree Diagnostic Center?",
+        answer: "It is at Shriram Shopping Complex, Kondhwa (B), opposite Sirimiri Hotel, behind Panchatirm Society, Shop No. 01, Pune – 411048."
+      },
+      {
+        question: "Is home sample collection available in Kondhwa (411048)?",
+        answer: "Yes, Kondhwa (411048) is an active home collection zone with 30-minute morning slots from 8:00 AM to 1:00 PM."
+      },
+      {
+        question: "What time does the Kondhwa center open and close?",
+        answer: "The center is open daily from 8:00 AM to 11:00 PM."
+      }
+    ]
   }
 ];
 

@@ -22,6 +22,7 @@ import { Loader2, AlertCircle } from "lucide-react";
 import { submitToWeb3Forms } from "@/lib/web3forms";
 import { PHYSICAL_BRANCHES } from "@/data/locations";
 import { validatePhoneNumber, validateEmailAddress } from "@/lib/formValidation";
+import { trackConversionEvent } from "@/components/analytics/GoogleAnalytics";
 
 export default function ContactPage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -76,6 +77,7 @@ export default function ContactPage() {
     setIsSubmitting(false);
 
     if (result.success) {
+      trackConversionEvent("contact_form_submitted");
       setFormSubmitted(true);
     } else {
       setSubmitError(result.message || "Submission failed. Please try again or call us directly.");

@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Phone, MessageCircle } from "lucide-react";
+import { trackConversionEvent } from "@/components/analytics/GoogleAnalytics";
 
 // CLINIC OFFICIAL CONTACT DETAILS (Verify with clinic owner before production deployment)
 export const CLINIC_CONTACT_CONFIG = {
@@ -25,6 +26,7 @@ export const FloatingContactButtons = () => {
       {/* Phone Call Floating Button */}
       <a
         href={`tel:${CLINIC_CONTACT_CONFIG.phoneNumber}`}
+        onClick={() => trackConversionEvent("phone_click", { location: "floating_button" })}
         aria-label={`Call Shree Diagnostic Center: ${CLINIC_CONTACT_CONFIG.phoneDisplay}`}
         className="pointer-events-auto group relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-teal-700 hover:bg-teal-800 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 border-2 border-white/30"
       >
@@ -41,6 +43,7 @@ export const FloatingContactButtons = () => {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackConversionEvent("whatsapp_click", { location: "floating_button" })}
         aria-label="Chat on WhatsApp with Shree Diagnostic Coordinator"
         className="pointer-events-auto group relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 border-2 border-white/30"
       >

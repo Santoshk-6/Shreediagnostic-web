@@ -85,7 +85,8 @@ export const Footer = () => {
               <li><Link href="/services" className="hover:text-teal-400 transition-colors">Services &amp; Tests</Link></li>
               <li><Link href="/health-packages" className="hover:text-teal-400 transition-colors">Health Packages</Link></li>
               <li><Link href="/home-sample-collection" className="hover:text-teal-400 transition-colors">Home Collection</Link></li>
-              <li><a href="https://shreediagnostic-web.vercel.app/home-sample-collection#pincode" className="hover:text-teal-400 transition-colors text-teal-300 font-medium">Check Pincode Coverage</a></li>
+              <li><Link href="/locations" className="hover:text-teal-400 transition-colors">Our 4 Branches</Link></li>
+              <li><Link href="/home-sample-collection#pincode" className="hover:text-teal-400 transition-colors text-teal-300 font-medium">Check Pincode Coverage</Link></li>
               <li><Link href="/partners" className="hover:text-teal-400 transition-colors">Partners</Link></li>
               <li><Link href="/resources" className="hover:text-teal-400 transition-colors">Resources &amp; Blog</Link></li>
               <li><Link href="/faq" className="hover:text-teal-400 transition-colors">FAQ</Link></li>

@@ -38,6 +38,7 @@ import {
   validateEmailAddress,
   validatePincode,
 } from "@/lib/formValidation";
+import { trackConversionEvent } from "@/components/analytics/GoogleAnalytics";
 
 interface BookingModalProps {
   isOpen?: boolean;
@@ -241,6 +242,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         eventId: apiData.calendarEventId || null,
         error: apiData.calendarError || null,
       });
+      trackConversionEvent("booking_submitted", { collection_type: collectionType });
     } catch (apiErr) {
       const msg = apiErr instanceof Error ? apiErr.message : "Network error connecting to booking service.";
       console.warn("Backend booking API warning:", msg);

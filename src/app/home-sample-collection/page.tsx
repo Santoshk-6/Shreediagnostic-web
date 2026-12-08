@@ -37,6 +37,7 @@ import {
   validateEmailAddress,
   validatePincode,
 } from "@/lib/formValidation";
+import { trackConversionEvent } from "@/components/analytics/GoogleAnalytics";
 
 export default function HomeSampleCollectionPage() {
   const [step, setStep] = useState<"form" | "payment" | "confirmation">("form");
@@ -178,6 +179,7 @@ export default function HomeSampleCollectionPage() {
         eventId: data.calendarEventId || null,
         error: data.calendarError || null,
       });
+      trackConversionEvent("home_collection_submitted", { collection_type: "home" });
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Network error connecting to booking service.";
       console.warn("Home collection backend registration warning:", msg);
