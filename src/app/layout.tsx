@@ -14,6 +14,7 @@ import {
   buildOrganizationSchema,
   buildWebSiteSchema,
 } from "@/lib/seo";
+import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -97,6 +98,7 @@ export default function RootLayout({
         <Footer />
         <PromoPopup />
         <FloatingContactButtons />
+        <Analytics />
       </body>
     </html>
   );
