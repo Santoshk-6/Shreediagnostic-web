@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BranchLocation } from "@/data/locations";
 import { Article } from "@/data/articles";
 
-export const SITE_URL = "https://shreediagnosticcenter.in";
+export const SITE_URL = "https://www.shreediagnosticcenter.in";
 export const SITE_NAME = "Shree Diagnostic Center";
 export const SITE_PHONE = "+919028284747";
 export const SITE_PHONE_DISPLAY = "+91 9028284747";
